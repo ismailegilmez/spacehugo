@@ -149,7 +149,9 @@ def hero_media(poster):
         return img(poster, alt, "(max-width:900px) 100vw, 55vw", lazy=False)
     (DIST / "video").mkdir(exist_ok=True)
     shutil.copy(vid, DIST / "video/hero.mp4")
-    return (f'<video autoplay muted loop playsinline preload="auto" poster="{poster}.jpg" aria-label="{e(alt)}" '
+    shutil.copy(PHOTOS / "video/hero-poster.jpg", DIST / "video/hero-poster.jpg")
+    alt = "Bir anne Luna Lux çantayı bez, biberon ve mamayla hazırlayıp bebek arabasının tutamacına asıyor; bebek arabada gülümsüyor"
+    return (f'<video autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg" aria-label="{e(alt)}" '
             f'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><source src="video/hero.mp4" type="video/mp4"></video>')
 
 
