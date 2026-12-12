@@ -141,6 +141,18 @@ def card(p, eager=False):
 <div><h3>{e(p['name'])}</h3><div class="meta"><span>{e(p['type'])}</span>{swatches(p['colors'])}</div></div></a>"""
 
 
+def hero_media(poster):
+    """Hero video when photos/video/hero.mp4 exists, else the hero photo."""
+    alt = "Sırtında Luna Lux çantayla bebeğini taşıyan bir anne, güneşli taş sokakta"
+    vid = PHOTOS / "video/hero.mp4"
+    if not vid.exists():
+        return img(poster, alt, "(max-width:900px) 100vw, 55vw", lazy=False)
+    (DIST / "video").mkdir(exist_ok=True)
+    shutil.copy(vid, DIST / "video/hero.mp4")
+    return (f'<video autoplay muted loop playsinline preload="auto" poster="{poster}.jpg" aria-label="{e(alt)}" '
+            f'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><source src="video/hero.mp4" type="video/mp4"></video>')
+
+
 # ---------- pages ----------
 def home():
     ll = "luna-lux"
@@ -171,11 +183,11 @@ def home():
 <h1>Stil sahibi anneler, mutlu bebekler.</h1>
 <p class="lead">Bebek bakım çantalarında sakin bir şıklık. Her şeyin bir yeri var; sen yalnızca gününe odaklan.</p>
 <div class="acts"><a class="btn" href="#koleksiyon">Koleksiyonu keşfet</a><a class="btn ghost" href="{e(CFG['store_url'])}" rel="noopener">Trendyol mağazası</a></div></div>
-<figure>{img(hero, "Sırtında Luna Lux çantayla bebeğini taşıyan bir anne, güneşli taş sokakta", "(max-width:900px) 100vw, 55vw", lazy=False)}</figure>
+<figure>{hero_media(hero)}</figure>
 </section>
 
 <section id="koleksiyon"><div class="wrap">
-<div class="head"><h2>Koleksiyon</h2><p>Bebek bakım çantalarından yemek ve laptop çantalarına, aynı sakin çizgide dört model.</p></div>
+<div class="head"><h2>Koleksiyon</h2><p>Bebek bakım çantalarından yemek ve laptop çantalarına, aynı sakin çizgide yedi model.</p></div>
 <div class="grid">{"".join(card(p, i < 2) for i, p in enumerate(PRODUCTS))}</div>
 </div></section>
 
