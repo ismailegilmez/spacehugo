@@ -121,11 +121,11 @@ PRODUCTS = [
     dict(
         id="atlas", name="Atlas", type="Laptop sırt çantası", main_color="Pembe",
         colors=["Pembe", "Siyah", "Kırmızı", "Turuncu", "Mor"], hover=["c3-desk", "c3-window"],
-        meta="Atlas: 15,6 inçe kadar laptoplar için süngerli bölmeli, suya dayanıklı laptop sırt çantası. 42 × 35 × 14 cm, 666 g.",
+        meta="Atlas: 15,6 inçe kadar laptoplar için süngerli bölmeli, suya dayanıklı laptop sırt çantası. 42 × 40 × 14 cm.",
         lead="Çalışan annenin günlük çantası. Atlas bilgisayarı, matarayı ve kişisel eşyaları tek gövdede düzenler; ayrı bir çantaya gerek bırakmaz.",
         features=["15,6 inçe kadar laptoplar için süngerli bölme", "Suya dayanıklı kumaş", "Yan tarafta termal kaplı matara gözü",
                   "İçte 2 fileli ve 1 fermuarlı göz, önde 2 göz", "Sırtta gizli fermuarlı göz", "Bavul askısı ve hava yastıklı omuz askıları"],
-        specs=[("Ölçü", "42 × 35 × 14 cm"), ("Ağırlık", "666 g"), ("Laptop", "15,6 inçe kadar"), ("Renkler", "5 renk")],
+        specs=[("Ölçü", "42 × 40 × 14 cm"), ("Laptop", "15,6 inçe kadar"), ("Renkler", "5 renk")],
         gallery=gallery("Atlas", "Pembe", [("c3-desk", "Çalışma odasında Atlas"), ("c3-window", "Pencere önünde Atlas"), ("c2-laptop", "Atlas'ın süngerli laptop bölmesi")]),
         detail_intro="İş gününü ve anneliği aynı çantada toplayan detaylar.",
         details=[("c2-laptop", "Laptop bölmesi", "15,6 inçe kadar bilgisayarlar süngerli bölmede korunur."),
