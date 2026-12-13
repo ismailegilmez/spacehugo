@@ -163,12 +163,14 @@ def home():
     wide, _ = first(ll, "c4-pram")
     orbit_use, oshot = first("orbit", "c4-picnic", "c4-kitchen")
     split2 = orbit_use or first(ll, "c4-changing")[0]
-    ig = [first(*x)[0] for x in ((ll, "c3-nursery"), ("luna", "c4-stairs"), (ll, "c2-usb"), ("atlas", "c4-commute"), (ll, "c3-hallway"), (ll, "c4-changing"))]
+    ig = [first(*x)[0] for x in ((ll, "c3-nursery"), ("luna", "c4-stairs"), (ll, "c2-set"), ("atlas", "c4-commute"), (ll, "c3-hallway"), (ll, "c4-changing"))]
     ig = [x for x in ig if x][:4]
     faq = [
         ("Spacehugo ürünlerini nereden satın alabilirim?", "Ürünlerimizin tamamı Trendyol'daki Spacehugo mağazasında. Ürün sayfalarındaki “Trendyol'da incele” düğmesi seni doğrudan ilgili ürüne götürür."),
         ("Kargo ve iade nasıl işliyor?", "Siparişin Trendyol üzerinden kargolanır. İade ve değişim, Trendyol'un iade koşullarına göre uygulama ya da site üzerinden yapılır."),
-        ("Bebek bakım çantaları bebek arabasına takılabiliyor mu?", "Evet. Luna ve Luna Lux'ta bebek arabasına asmak için askılar bulunur; çanta asılıyken de gözlerine rahatça ulaşırsın."),
+        ("Bebek bakım çantaları bebek arabasına takılabiliyor mu?", "Evet. Bütün bebek bakım çantalarımız, metal fırdöndü kancalı iki vegan deri puset askısıyla gelir. Cırtlı askılar gibi kaymaz; çanta asılıyken de gözlerine rahatça ulaşırsın."),
+        ("Çantalarda hangi malzemeler kullanılıyor?", "Lux modellerde mikrofiber tabanlı, ince damarlı mat vegan deri; diğerlerinde mat, su itici naylon twill ve vegan deri detaylar. Fermuarlar YKK metal dişli, bütün metal detaylar fırçalanmış açık altın. İçte açık renk, silinebilir imza astarımız var; her şeyi kolayca görürsün."),
+        ("Kutudan neler çıkıyor?", "Bebek bakım çantaları; hafızalı köpüklü alt açma pedi, iki puset askısı ve pamuklu toz torbasıyla, hediye kutusunda gelir. Vega'nın setinde ayrıca mini el çantası ve kirli çantası var."),
         ("Orbit yemeği ne kadar sıcak ya da soğuk tutar?", "Orbit'in termal astarı, dış hava koşullarına bağlı olarak yemeği yaklaşık 4–6 saat sıcak ya da soğuk tutar."),
         ("Atlas'a hangi boyutta bilgisayar sığar?", "15,6 inç ve daha küçük dizüstü bilgisayarlar için süngerli bir bölmesi vardır."),
         ("Sorum burada yok, kime ulaşabilirim?", "Instagram'dan mesaj atabilir ya da e-posta gönderebilirsin; İletişim sayfasında tüm kanallar yazıyor."),
@@ -181,15 +183,15 @@ def home():
     b = head("Spacehugo · Bebek bakım çantaları", "Stil sahibi anneler, mutlu bebekler. Spacehugo'nun sade ve şık bebek bakım çantaları, termal yemek çantası ve laptop sırt çantası.", "index.html", extra)
     b += header()
     b += f"""<section class="hero" style="padding:0">
-<div class="txt"><span class="kicker">Yeni koleksiyon</span>
+<div class="txt"><span class="kicker">Yeni koleksiyon · 2027</span>
 <h1>Stil sahibi anneler, mutlu bebekler.</h1>
-<p class="lead">Bebek bakım çantalarında sakin bir şıklık. Her şeyin bir yeri var; sen yalnızca gününe odaklan.</p>
+<p class="lead">Yıllarca taşınacak bebek bakım çantaları: mat vegan deri, açık altın detaylar ve her şeyin yerini bilen bir iç düzen. Sen yalnızca gününe odaklan.</p>
 <div class="acts"><a class="btn" href="#koleksiyon">Koleksiyonu keşfet</a><a class="btn ghost" href="{e(CFG['store_url'])}" rel="noopener">Trendyol mağazası</a></div></div>
 <figure>{hero_media(hero)}</figure>
 </section>
 
 <section id="koleksiyon"><div class="wrap">
-<div class="head"><h2>Koleksiyon</h2><p>Bebek bakım çantalarından yemek ve laptop çantalarına, aynı sakin çizgide yedi model.</p></div>
+<div class="head"><h2>Koleksiyon</h2><p>Bebek bakım çantalarından yemek ve laptop çantalarına, aynı sakin çizgide yedi model; her biri sekiz sakin renkten seçilmiş tonlarda.</p></div>
 <div class="grid">{"".join(card(p, i < 2) for i, p in enumerate(PRODUCTS))}</div>
 </div></section>
 
@@ -198,12 +200,12 @@ def home():
 <div class="txt"><span class="kicker">Tasarım</span><h2>Her şeyin bir yeri var.</h2>
 <p class="lead">Biberon, bez, ıslak mendil, telefonun. Spacehugo çantalarında her biri kendi gözünde bekler; aradığını tek elle bulursun.</p>
 <ul class="feats"><li><b>Isı yalıtımlı biberon gözleri</b><span>Biberonlar kendi bölmelerinde, sıcaklıkları korunarak taşınır.</span></li>
-<li><b>USB şarj girişi</b><span>Telefonun çantanın içindeki powerbank'e bağlıyken cebinde durur.</span></li>
-<li><b>Bebek arabası askıları</b><span>Çanta arabaya asılıyken de gözlerine rahatça ulaşırsın.</span></li></ul>
+<li><b>Açık renk imza astar</b><span>İçi aydınlık ve silinebilir; çantanın dibindeki emziği bile ilk bakışta görürsün.</span></li>
+<li><b>Kutudan çıkan set</b><span>Hafızalı köpüklü alt açma pedi, metal kancalı puset askıları ve pamuklu toz torbası.</span></li></ul>
 <a class="link" href="urun-luna-lux.html">Luna Lux'u incele</a></div>
 </div></section>
 
-<figure class="wide">{img(wide, "Parkta bebek arabasının sapına asılı Luna Lux ve bebeğine eğilen anne", "100vw")}<figcaption>Luna Lux · Altın</figcaption></figure>
+<figure class="wide">{img(wide, "Parkta bebek arabasının sapına asılı Luna Lux ve bebeğine eğilen anne", "100vw")}<figcaption>Luna Lux · Kum</figcaption></figure>
 
 <section><div class="wrap split rev">
 <figure>{img(split2, "Orbit termal yemek çantasıyla piknikte anne ve bebeği" if orbit_use else "Luna Lux açıkken bebeğinin bezini değiştiren anne", "(max-width:900px) 100vw, 50vw")}</figure>
@@ -213,9 +215,9 @@ def home():
 </div></section>
 
 <section class="band"><div class="wrap values">
-<div><h3>Sakin şıklık</h3><p>Sezonla eskimeyen sade biçimler, yumuşak tonlar ve özenli dikişler.</p></div>
-<div><h3>Düşünülmüş detay</h3><p>Her göz ve her fermuar, bir annenin gününe göre yerleşti.</p></div>
-<div><h3>Rahat taşıma</h3><p>Ayarlanabilir askılar ve bebek arabasına asılabilen tasarım.</p></div>
+<div><h3>Sakin şıklık</h3><p>Tek renk gövdeler, ton sür ton biyeler, fırçalanmış açık altın detaylar. Sezonla eskimeyen sade biçimler.</p></div>
+<div><h3>Kalıcı malzeme</h3><p>YKK metal dişli fermuarlar, kenarı boyanmış vegan deri, her bağlantıda punteriz. Her gün kullanılmak için yapıldı.</p></div>
+<div><h3>Düşünülmüş detay</h3><p>Isı yalıtımlı biberon gözleri, mıknatıslı ıslak mendil cebi, anahtar kordonu, valiz geçişi. Her şeyin bir yeri var.</p></div>
 </div></section>
 
 <section id="sss"><div class="wrap faq">
