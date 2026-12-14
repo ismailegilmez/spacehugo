@@ -390,10 +390,9 @@ def pages():
 
 
 CLIMATE = [
-    ("c3-kapi", "Aşağı inen yan kapı", "Üç kenardan açılır, yere iner; dostun kendi yürüyerek girer.", "Yere inmiş yan kapıdan çıkan bir Malta terrier"),
-    ("c3-ust", "Oval üst file", "Deri üst bandın ortasında, fermuarla açılır.", "Üst bandın ortasında yarı açık oval file"),
-    ("c3-genis", "Genişleyen uçlar", "Dış fermuarı aç, uç 6 cm uzar.", "Ucu genişletilmiş çantada uzanan köpek"),
-    ("c3-detay", "Perçin, toka, etiket", "Açık altın perçinler, D halka, deri bagaj etiketi.", "Perçinli uç kayışı ve bagaj etiketi yakın çekim"),
+    ("c3-kapi", "Aşağı inen yan kapı", "Üç kenardan açılır, düz yere iner; dostun kendi yürüyerek girer.", "Yere inmiş yan kapıdan çıkan bir Malta terrier"),
+    ("c3-ust", "Oval üst file", "Fermuarla açılır; dostun başını çıkarır.", "Üstte yarı açık oval file"),
+    ("c3-yuva", "Kış yuvası", "Termal iç duvar, peluş battaniye, yastık altında iklim pedi.", "Üstten açık çantada battaniyenin altında uyuyan köpek"),
 ]
 
 
@@ -408,7 +407,7 @@ def pets_page():
     b += f"""<section class="hero" style="padding:0">
 <div class="txt"><span class="kicker">Yeni · Spacehugo Pets</span>
 <h1>Dostun da yanında, stilin de.</h1>
-<p class="lead">Bebek çantalarımızın işçiliği ve açık altın detayları şimdi köpekler için: nubuk gövde, deri kayışlar, aşağı inen yan kapı ve üstten açılan file. Uçakta koltuk altına sığan Sirius, şehirde elde taşınan Lyra.</p>
+<p class="lead">Bebek çantalarımızın malzemesi, açık altın detayları ve sessiz şıklığı şimdi köpekler için: yan kapısı düz yere inen, üstten açılan iki doktor çantası. Uçakta koltuk altına sığan Sirius, şehirde elde taşınan Lyra.</p>
 <div class="acts"><a class="btn" href="#pets-koleksiyon">Modelleri gör</a><a class="btn ghost" href="{e(CFG['instagram'])}" rel="noopener">Haber al</a></div></div>
 <figure>{img(hero, "Havalimanında bavulun üstünde Sirius, file pencereden bakan küçük bir köpek", "(max-width:900px) 100vw, 55vw", lazy=False)}</figure>
 </section>
@@ -425,7 +424,7 @@ def pets_page():
 <li><b>Sarkmayan taban, yıkanır yastık</b><span>Çıkarılabilir taban levhası, hafızalı köpüklü peluş yastık.</span></li></ul></div>
 </div></section>
 <section><div class="wrap">
-<div class="head"><h2>Yakından.</h2><p>İki modelde de aynı yapı: aşağı inen yan kapı, üstten açılan file, genişleyen uçlar, perçinli deri kayışlar.</p></div>
+<div class="head"><h2>Yakından.</h2><p>İki modelde de: aşağı inen file yan kapı, üstten açılan oval file, içte kış yuvası.</p></div>
 <div class="grid">{"".join(f'<figure class="card"><div class="im">{img(photo("lyra", s), a, "(max-width:900px) 50vw, 25vw")}</div><figcaption><b>{e(tt)}</b><br>{e(d)}</figcaption></figure>' for s, tt, d, a in CLIMATE if photo("lyra", s))}</div>
 </div></section>
 """
