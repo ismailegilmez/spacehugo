@@ -390,10 +390,10 @@ def pages():
 
 
 CLIMATE = [
-    ("c3-yan", "İkiz yan kapı", "Rampa gibi inen file kapı, üstünde kapitone deri perde: iner, yarıya ya da tam sarılır.", "Yarıya sarılmış deri perdenin altında file kapıdan bakan köpek"),
-    ("c3-ust", "Kelebek kapaklar", "File kapak arkaya, deri kapak öne açılır; deri kapak iki kolla kalkıp güneş tentesi olur.", "Üstte file kapak kapalı, deri kapak tente gibi kalkmış"),
-    ("c3-kis", "Kış ve uyku", "Deri kapaklar kapalı, arka file pencere açık: sıcak, karanlık, sakin.", "Karlı pencere önünde deri kapakları kapalı çanta"),
-    ("c3-yuva", "Kış yuvası", "Termal iç duvar, yorgan gibi kapanan peluş battaniye, yastık altında iklim pedi.", "Üstten açık çantada battaniyenin altında uyuyan köpek"),
+    ("c3-kapi", "Aşağı inen yan kapı", "Üç kenardan açılır, yere iner; dostun kendi yürüyerek girer.", "Yere inmiş yan kapıdan çıkan bir Malta terrier"),
+    ("c3-ust", "Oval üst file", "Deri üst bandın ortasında, fermuarla açılır.", "Üst bandın ortasında yarı açık oval file"),
+    ("c3-genis", "Genişleyen uçlar", "Dış fermuarı aç, uç 6 cm uzar.", "Ucu genişletilmiş çantada uzanan köpek"),
+    ("c3-detay", "Perçin, toka, etiket", "Açık altın perçinler, D halka, deri bagaj etiketi.", "Perçinli uç kayışı ve bagaj etiketi yakın çekim"),
 ]
 
 
@@ -408,7 +408,7 @@ def pets_page():
     b += f"""<section class="hero" style="padding:0">
 <div class="txt"><span class="kicker">Yeni · Spacehugo Pets</span>
 <h1>Dostun da yanında, stilin de.</h1>
-<p class="lead">Bebek çantalarımızın malzemesi ve açık altın detayları şimdi köpekler için: her açılışında bir file, bir deri kapak olan iki doktor çantası. Uçakta koltuk altına sığan Sirius, şehirde elde taşınan Lyra.</p>
+<p class="lead">Bebek çantalarımızın işçiliği ve açık altın detayları şimdi köpekler için: nubuk gövde, deri kayışlar, aşağı inen yan kapı ve üstten açılan file. Uçakta koltuk altına sığan Sirius, şehirde elde taşınan Lyra.</p>
 <div class="acts"><a class="btn" href="#pets-koleksiyon">Modelleri gör</a><a class="btn ghost" href="{e(CFG['instagram'])}" rel="noopener">Haber al</a></div></div>
 <figure>{img(hero, "Havalimanında bavulun üstünde Sirius, file pencereden bakan küçük bir köpek", "(max-width:900px) 100vw, 55vw", lazy=False)}</figure>
 </section>
@@ -417,15 +417,15 @@ def pets_page():
 <div class="grid">{"".join(card(p, True) for p in built)}</div>
 </div></section>
 <section class="band"><div class="wrap split">
-<figure>{img(peek, "Lyra'nın açık üst kapağından başını çıkaran bir Malta terrier", "(max-width:900px) 100vw, 50vw")}</figure>
+<figure>{img(peek, "Lyra'nın açık üst filesinden başını çıkaran bir Malta terrier", "(max-width:900px) 100vw, 50vw")}</figure>
 <div class="txt"><span class="kicker">İki açılış</span><h2>Yandan da, üstten de.</h2>
-<ul class="feats"><li><b>Yan kapı</b><span>Üstten iki yana açılır, rampa gibi yere iner; dostun kendi yürüyerek girer.</span></li>
-<li><b>Üst kapak</b><span>Oval file kapak; dostunu üstten alırsın ya da başını çıkarıp dünyayı izler.</span></li>
+<ul class="feats"><li><b>Yan kapı</b><span>Üç kenardan açılır, yere iner; dostun kendi yürüyerek girer.</span></li>
+<li><b>Üstte oval file</b><span>Fermuarla açılır; dostunu üstten alırsın ya da başını çıkarıp dünyayı izler.</span></li>
 <li><b>Emniyet kordonu ve kilitli fermuar</b><span>İçteki kordon göğüs tasmasına takılır; fermuar çekecekleri deri tırnağa kilitlenir.</span></li>
 <li><b>Sarkmayan taban, yıkanır yastık</b><span>Çıkarılabilir taban levhası, hafızalı köpüklü peluş yastık.</span></li></ul></div>
 </div></section>
 <section><div class="wrap">
-<div class="head"><h2>Her açılışta iki kapak.</h2><p>Biri file, biri deri; ayrı ayrı ya da birlikte. Yazın file, kışın ve uykuda deri. İki modelde de; etkileri numunede ölçülecek.</p></div>
+<div class="head"><h2>Yakından.</h2><p>İki modelde de aynı yapı: aşağı inen yan kapı, üstten açılan file, genişleyen uçlar, perçinli deri kayışlar.</p></div>
 <div class="grid">{"".join(f'<figure class="card"><div class="im">{img(photo("lyra", s), a, "(max-width:900px) 50vw, 25vw")}</div><figcaption><b>{e(tt)}</b><br>{e(d)}</figcaption></figure>' for s, tt, d, a in CLIMATE if photo("lyra", s))}</div>
 </div></section>
 """
