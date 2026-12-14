@@ -14,6 +14,7 @@ def gallery(name, color, extra):
 
 
 SIG = "YKK metal dişli fermuarlar, fırçalanmış açık altın detaylar"
+FAM = "Ayrı gözler: ısı yalıtımlı biberon gözleri, içi silinebilir emzik cebi, kirli bezler için fermuarlı, su geçirmez torba"
 
 PRODUCTS = [
     dict(
@@ -22,8 +23,8 @@ PRODUCTS = [
         meta="Luna Lux: mat, ince damarlı vegan deri bebek bakım sırt çantası. Isı yalıtımlı biberon gözleri, açık renk imza astar, hafızalı köpüklü alt açma pedi ve metal kancalı puset askılarıyla.",
         lead="Kum rengi mat vegan derisi, açık altın detayları ve öne açılan kapağıyla Luna Lux, bir bebek çantasından çok iyi bir çanta. İçinde her şeyin bir yeri var; dışında yalnızca sakin bir şıklık.",
         features=["Mikrofiber tabanlı, ince damarlı mat vegan deri", "Öne açılan kapak; açık renk, silinebilir imza astar",
-                  "Ön bölmede iki ısı yalıtımlı biberon gözü", "İçte powerbank cebi ve gizli kablo çıkışı",
-                  SIG, "Valiz geçişi ve dolgulu sırt askıları", "Tabanda 4 metal ayak",
+                  "Ön bölmede iki ısı yalıtımlı biberon gözü", "Gizli kablo çıkışı",
+                  SIG, FAM, "Valiz geçişi ve dolgulu sırt askıları", "Tabanda 4 metal ayak",
                   "Sette: hafızalı köpüklü alt açma pedi, iki puset askısı, pamuklu toz torbası, hediye kutusu"],
         specs=[("Ölçü", "40 × 30 × 17 cm (yaklaşık 18 litre)"), ("Yüzey", "Mikrofiber tabanlı vegan deri"), ("Astar", "Açık yulaf, silinebilir"),
                ("Alt açma pedi", "60 × 34 cm, hafızalı köpük"), ("Renkler", "Kum, kakao, siyah, gül kurusu")],
@@ -43,7 +44,7 @@ PRODUCTS = [
         lead="Luna, kalabalık bir günü sadeleştirmek için tasarlandı. Mat naylon gövdesi suyu iter, deri detayları zamanla güzelleşir; ayrılabilen biberon kılıfıyla sabah çıkarken tek elle hazırsın.",
         features=["Mat naylon twill, su itici son işlem", "Vegan deri sap, taban kaplaması ve çekecekler",
                   "Ayrılabilen, ısı yalıtımlı biberon kılıfı", "Ön bölmede iki ısı yalıtımlı biberon gözü",
-                  "Açık renk, silinebilir imza astar; powerbank cebi", SIG, "Tabanda 4 metal ayak",
+                  "Açık renk, silinebilir imza astar", SIG, FAM, "Valiz geçişi", "Tabanda 4 metal ayak",
                   "Sette: hafızalı köpüklü alt açma pedi, iki puset askısı, pamuklu toz torbası, hediye kutusu"],
         specs=[("Ölçü", "40 × 30 × 17 cm (yaklaşık 18 litre)"), ("Malzeme", "Mat naylon twill, vegan deri detaylar"),
                ("Astar", "Açık yulaf, silinebilir"), ("Renkler", "Siyah, gece mavisi, adaçayı, kum")],
@@ -63,7 +64,7 @@ PRODUCTS = [
         lead="Nova bir bavul gibi tam açılır; her şeyi tek bakışta görür, aradığını saniyeler içinde bulursun. Adaçayı yeşili gövdesi ve konyak deri detaylarıyla şehirde de seyahatte de yanında.",
         features=["Bavul gibi tam açılan ana göz", "Biri fermuarlı gizli göz, biri termal olmak üzere 8 iç göz",
                   "Dolgulu konyak vegan deri saplar ve çıtçıtlı deri tutamak", "Açık renk, silinebilir imza astar",
-                  "Çıkarılabilir omuz askısı, açık altın D halkalar", SIG, "Tabanda 4 metal ayak ve deri taban kaplaması",
+                  "Çıkarılabilir omuz askısı, açık altın D halkalar", SIG, FAM, "Valiz geçişi", "Tabanda 4 metal ayak ve deri taban kaplaması",
                   "Sette: hafızalı köpüklü alt açma pedi, iki puset askısı, pamuklu toz torbası, hediye kutusu"],
         specs=[("Ölçü", "42 × 30 × 16 cm (yaklaşık 20 litre)"), ("Malzeme", "Mat naylon twill, konyak vegan deri detaylar"),
                ("Astar", "Açık yulaf, silinebilir"), ("Renkler", "Adaçayı, gece mavisi, siyah, kum")],
@@ -83,7 +84,7 @@ PRODUCTS = [
         lead="Vega'nın yumuşak kubbe hatları ve konyak rengi vegan derisi, bebek çantasını şehirde taşınacak şık bir sırt çantasına dönüştürür. Setiyle günün her anına hazır: alt açma pedi, mini el çantası, kirli çantası ve puset askıları.",
         features=["Mikrofiber tabanlı, mat vegan deri", "İnce deri çekecek kuyrukları, gravürlü açık altın uçlar",
                   "Önde boydan boya fermuarlı cep", "Yanlarda biberon ve matara cepleri", "Açık renk, silinebilir imza astar",
-                  SIG, "Sette: hafızalı köpüklü alt açma pedi (73 × 34 cm), mini el çantası, kirli çantası, iki puset askısı, toz torbası"],
+                  SIG, FAM, "Valiz geçişi", "Sette: hafızalı köpüklü alt açma pedi (73 × 34 cm), mini el çantası, kirli çantası, iki puset askısı, toz torbası"],
         specs=[("Ölçü", "42 × 30 × 17 cm (yaklaşık 19 litre)"), ("Sette", "Alt açma pedi (73 × 34 cm), mini el çantası (16 × 13 cm), kirli çantası (27 × 19 cm), puset askıları"),
                ("Yüzey", "Mikrofiber tabanlı vegan deri"), ("Renkler", "Konyak, krem, siyah, kakao")],
         gallery=gallery("Vega", "Konyak", [("c3-console", "Konsolun üzerinde Vega"), ("c3-chair", "Sandalyeye asılı Vega"), ("c2-set", "Vega ve setinin tamamı")]),
@@ -101,7 +102,7 @@ PRODUCTS = [
         meta="Orbit: yemeği yaklaşık 4–6 saat sıcak ya da soğuk tutan termal yemek çantası. Mat naylon gövde, deri sargılı saplar, açık altın donanım. 29 × 21 × 14 cm.",
         lead="Bebeğinin öğünü de seninki de yola hazır. Orbit'in termal astarı yemeği hava koşullarına göre yaklaşık 4–6 saat sıcak ya da soğuk tutar; gül kurusu rengi ve açık altın detaylarıyla her çantanın yanına yakışır.",
         features=["Isı yalıtımlı termal astar", "Mat naylon twill, ton sür ton biye", "Önde gizli mıknatıslı kapaklı cep",
-                  "Vegan deri sargılı kısa saplar", "Açık altın kancalı, çıkarılabilir uzun omuz askısı", SIG],
+                  "Vegan deri sargılı kısa saplar", "Açık altın kancalı, çıkarılabilir uzun omuz askısı", "Valiz geçişi ve iki puset askısı", SIG],
         specs=[("Ölçü", "29 × 21 × 14 cm"), ("Termal koruma", "Yaklaşık 4–6 saat"), ("Renkler", "Gül kurusu, adaçayı, kum, gece mavisi")],
         gallery=gallery("Orbit", "Gül kurusu", [("c3-kitchen", "Mutfak tezgâhında Orbit"), ("c3-pram", "Bebek arabasına asılı Orbit"), ("c2-packed", "Orbit'in içinde yemek kapları")]),
         detail_intro="Öğünü taze tutan ayrıntılar.",
@@ -118,7 +119,7 @@ PRODUCTS = [
         meta="Orbit Lux: mat vegan deri termal yemek çantası. Isı yalıtımlı astar, gizli mıknatıslı kapaklı ön cep ve açık altın klipsli deri omuz askısı.",
         lead="Orbit'in pratikliği, krem rengi mat vegan deri ve açık altın detaylarla. Bebeğinin öğünü de seninki de şık bir çantada, sıcak ya da soğuk.",
         features=["Isı yalıtımlı termal astar", "Mikrofiber tabanlı, mat vegan deri; silinebilir yüzey", "Önde gizli mıknatıslı kapaklı cep",
-                  "Açık altın klipslerle çıkarılabilen vegan deri omuz askısı", "İnce yuvarlak deri saplar", SIG],
+                  "Açık altın klipslerle çıkarılabilen vegan deri omuz askısı", "İnce yuvarlak deri saplar", "Valiz geçişi ve iki puset askısı", SIG],
         specs=[("Ölçü", "29 × 21 × 14 cm"), ("Yüzey", "Mikrofiber tabanlı vegan deri"), ("Termal koruma", "Yaklaşık 4–6 saat"), ("Renkler", "Krem, konyak, kakao, siyah")],
         gallery=gallery("Orbit Lux", "Krem", [("c3-kitchen", "Mutfak tezgâhında Orbit Lux"), ("c3-pram", "Bebek arabasına asılı Orbit Lux"), ("c2-packed", "Orbit Lux'un içinde yemek kapları")]),
         detail_intro="Şıklığın içinde saklanan termal düzen.",
@@ -136,7 +137,7 @@ PRODUCTS = [
         lead="Çalışan annenin tek çantası. Atlas bilgisayarı, matarayı ve bebeğin eşyalarını sade, tek renk bir gövdede düzenler; toplantıya da parka da aynı şıklıkla girer.",
         features=["15,6 inçe kadar laptoplar için süngerli bölme", "Mat naylon twill, su itici son işlem",
                   "Yan tarafta termal kaplı matara gözü", "Önde ton sür ton biyeli fermuarlı cep ve gizli mıknatıslı kapaklı cep",
-                  "Vegan deri tutma sapı ve taban kaplaması", "Valiz geçişi ve dolgulu sırt askıları", SIG,
+                  "Vegan deri tutma sapı ve taban kaplaması", "Valiz geçişi ve dolgulu sırt askıları", SIG, FAM,
                   "Sette: hafızalı köpüklü alt açma pedi, iki puset askısı, pamuklu toz torbası"],
         specs=[("Ölçü", "42 × 40 × 14 cm (yaklaşık 21 litre)"), ("Laptop", "15,6 inçe kadar"), ("Malzeme", "Mat naylon twill, vegan deri detaylar"),
                ("Renkler", "Gece mavisi, siyah, kum, adaçayı")],

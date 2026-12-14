@@ -53,6 +53,37 @@ def first(pid, *shots):
     return None, None
 
 
+def compare(pid, name):
+    """Before/after slider: the same open bag full and empty (shots c5-full / c5-empty)."""
+    full, empty = photo(pid, "c5-full"), photo(pid, "c5-empty")
+    if not (full and empty):
+        return ""
+    sz = "(max-width:900px) 92vw, 46vw"
+    return (f'<div class="ba" style="--pos:50%">{img(empty, name + " boş, bütün gözleri görünüyor", sz)}'
+            f'<div class="ba-top">{img(full, name + " dolu, her şey kendi gözünde", sz)}</div>'
+            '<span class="ba-tag l">Dolu</span><span class="ba-tag r">Boş</span><span class="ba-line" aria-hidden="true"></span>'
+            f'<input type="range" min="0" max="100" value="50" aria-label="{e(name)}: dolu ve boş hâlini karşılaştır" '
+            'oninput="this.parentNode.style.setProperty(\'--pos\',this.value+\'%\')"></div>')
+
+
+INSIDE = {
+    "orbit": "Kaydırıp bak: solda dolu, sağda boş. Isı yalıtımlı astar, kapağın altında file cep, kaşık için ayrı göz.",
+    "orbit-lux": "Kaydırıp bak: solda dolu, sağda boş. Isı yalıtımlı astar, kapağın altında file cep, kaşık için ayrı göz.",
+}
+INSIDE_BAG = ("Kaydırıp bak: solda dolu, sağda boş. Biberonlar ısı yalıtımlı gözlerde, emzik kendi cebinde, kirli bezler "
+              "fermuarlı su geçirmez torbada, anahtar kancasında. Her şeyin bir yeri var.")
+
+
+def inside_section(p, band=False):
+    c = compare(p["id"], p["name"])
+    if not c:
+        return ""
+    t = INSIDE.get(p["id"], INSIDE_BAG)
+    cls = ' class="band"' if band else ""
+    return (f'<section{cls}><div class="wrap split ba-split"><div>{c}</div><div>'
+            f'<span class="kicker">İçine bak</span><h2>Dolu da düzenli, boş da.</h2><p>{e(t)}</p></div></div></section>\n')
+
+
 # ---------- shared parts ----------
 def buy_url(p):
     return CFG["product_links"].get(p["id"]) or CFG["store_url"]
@@ -196,11 +227,12 @@ def home():
 </div></section>
 
 <section class="band"><div class="wrap split">
-<figure>{img(inside, "Luna Lux'un açık ana gözünde düzenli duran müslin, bez ve biberon", "(max-width:900px) 100vw, 50vw")}</figure>
+<figure>{compare(ll, "Luna Lux") or img(inside, "Luna Lux'un açık ana gözünde düzenli duran müslin, bez ve biberon", "(max-width:900px) 100vw, 50vw")}</figure>
 <div class="txt"><span class="kicker">Tasarım</span><h2>Her şeyin bir yeri var.</h2>
-<p class="lead">Biberon, bez, ıslak mendil, telefonun. Spacehugo çantalarında her biri kendi gözünde bekler; aradığını tek elle bulursun.</p>
+<p class="lead">Kaydırıp bak: aynı çanta dolu ve boş. Biberon, bez, ıslak mendil, telefonun. Spacehugo çantalarında her biri kendi gözünde bekler; aradığını tek elle bulursun.</p>
 <ul class="feats"><li><b>Isı yalıtımlı biberon gözleri</b><span>Biberonlar kendi bölmelerinde, sıcaklıkları korunarak taşınır.</span></li>
 <li><b>Açık renk imza astar</b><span>İçi aydınlık ve silinebilir; çantanın dibindeki emziği bile ilk bakışta görürsün.</span></li>
+<li><b>Emzik ve kirli bez ayrı</b><span>Emzik içi silinebilir kendi cebinde; kirli bezler fermuarlı, su geçirmez torbada. Temizle kirli hiç karışmaz.</span></li>
 <li><b>Kutudan çıkan set</b><span>Hafızalı köpüklü alt açma pedi, metal kancalı puset askıları ve pamuklu toz torbası.</span></li></ul>
 <a class="link" href="urun-luna-lux.html">Luna Lux'u incele</a></div>
 </div></section>
@@ -274,6 +306,7 @@ def product(p):
 </div>
 </div></div>
 """
+    b += inside_section(p)
     if det:
         b += f'<section class="band"><div class="wrap"><div class="head"><h2>Yakından</h2><p>{e(p["detail_intro"])}</p></div><div class="trio">{trio(det)}</div></div></section>\n'
     if use:
