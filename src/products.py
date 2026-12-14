@@ -2,6 +2,8 @@
 Each photo id is a file in ~/dev/spacehugo/photos/<id>/<shot>.png; a missing photo is simply left out."""
 
 COLORS = {
+    "Kum + kakao": "linear-gradient(135deg,#CBB89D 50%,#5A4032 50%)", "Krem + siyah": "linear-gradient(135deg,#EDE4D3 50%,#1E1D1B 50%)",
+    "Krem + konyak": "linear-gradient(135deg,#EDE4D3 50%,#9A5B34 50%)",
     "Kum": "#CBB89D", "Kakao": "#5A4032", "Siyah": "#1E1D1B", "Adaçayı": "#8E9A86",
     "Gül kurusu": "#C49A92", "Gece mavisi": "#232A36", "Krem": "#EDE4D3", "Konyak": "#9A5B34",
 }
