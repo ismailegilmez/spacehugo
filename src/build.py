@@ -8,7 +8,7 @@ import json, shutil, html, sys
 from datetime import date
 from pathlib import Path
 from PIL import Image
-from products import PRODUCTS, COLORS
+from products import PRODUCTS, PETS, COLORS
 
 SRC = Path(__file__).parent
 DIST = SRC.parent / "docs"
@@ -85,6 +85,14 @@ def inside_section(p, band=False):
 
 
 # ---------- shared parts ----------
+def buy_block(p):
+    if p.get("soon"):
+        return (f'<a class="btn" href="{e(CFG["instagram"])}" rel="noopener">Yakında · Haber al</a>'
+                '<p class="fine">Numune aşamasında. Çıktığında ilk sen duy: Instagram\'dan bize yaz.</p>')
+    return (f'<a class="btn" href="{e(buy_url(p))}" rel="noopener">Trendyol\'da incele</a>'
+            '<p class="fine">Satın alma, kargo ve iade Trendyol güvencesiyle.</p>')
+
+
 def buy_url(p):
     return CFG["product_links"].get(p["id"]) or CFG["store_url"]
 
@@ -124,7 +132,7 @@ def head(title, desc, path, extra=""):
 """
 
 
-NAV = [("index.html#koleksiyon", "Koleksiyon"), ("hikayemiz.html", "Hikâyemiz"), ("index.html#sss", "SSS"), ("iletisim.html", "İletişim")]
+NAV = [("index.html#koleksiyon", "Koleksiyon"), ("pets.html", "Pets"), ("hikayemiz.html", "Hikâyemiz"), ("index.html#sss", "SSS"), ("iletisim.html", "İletişim")]
 
 
 def header(cur=""):
@@ -267,8 +275,10 @@ def home():
     write("index.html", b)
 
 
-def product(p):
+def product(p, pool=None):
+    pool = pool or PRODUCTS
     pid = p["id"]
+    pet = p in PETS
     shots = [(s, a) for s, a in p["gallery"] if photo(pid, s)]
     if not shots:
         warnings.append(f"{pid}: no photos yet, page skipped")
@@ -281,14 +291,14 @@ def product(p):
     det = [(photo(pid, s), t, d) for s, t, d in p["details"] if photo(pid, s)]
     use = [(photo(pid, s), t, d) for s, t, d in p["use"] if photo(pid, s)]
     trio = lambda xs: "".join(f'<figure>{img(x, t, "(max-width:800px) 100vw, 33vw")}<figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>' for x, t, d in xs)
-    others = [o for o in PRODUCTS if o["id"] != pid]
+    others = [o for o in pool if o["id"] != pid]
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": CFG["base_url"]},
         {"@type": "ListItem", "position": 2, "name": p["name"], "item": CFG["base_url"].rstrip("/") + f"/urun-{pid}.html"}]}
     b = head(f"{p['name']} · {p['type']} · Spacehugo", p["meta"], f"urun-{pid}.html",
              f'<script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>\n')
     b += header()
-    b += f"""<div class="wrap"><nav class="crumbs" aria-label="Konum"><a href="index.html">Ana sayfa</a> / <a href="index.html#koleksiyon">Koleksiyon</a> / {e(p['name'])}</nav>
+    b += f"""<div class="wrap"><nav class="crumbs" aria-label="Konum"><a href="index.html">Ana sayfa</a> / {'<a href="pets.html">Spacehugo Pets</a>' if pet else '<a href="index.html#koleksiyon">Koleksiyon</a>'} / {e(p['name'])}</nav>
 <div class="pdp">
 <div class="gal" aria-label="{e(p['name'])} fotoğrafları">{gal}</div>
 <div class="info">
@@ -296,12 +306,11 @@ def product(p):
 <h1>{e(p['name'])}</h1>
 <p class="lead">{e(p['lead'])}</p>
 <div class="colors"><small>Renk: <b style="color:var(--ink);font-weight:500">{e(p['main_color'])}</b> · {len(p['colors'])} renk seçeneği</small>{swatches(p['colors'], p['main_color'])}</div>
-<a class="btn" href="{e(buy_url(p))}" rel="noopener">Trendyol'da incele</a>
-<p class="fine">Satın alma, kargo ve iade Trendyol güvencesiyle.</p>
+{buy_block(p)}
 <div class="acc">
 <details open><summary>Özellikler</summary><ul>{feats}</ul></details>
 <details><summary>Ürün bilgileri</summary><dl>{specs}</dl></details>
-<details><summary>Kargo ve iade</summary><p>Siparişin Trendyol üzerinden kargolanır. İade ve değişim Trendyol'un iade koşullarına göre yapılır.</p></details>
+{"" if p.get("soon") else "<details><summary>Kargo ve iade</summary><p>Siparişin Trendyol üzerinden kargolanır. İade ve değişim Trendyol'un iade koşullarına göre yapılır.</p></details>"}
 </div>
 </div>
 </div></div>
@@ -311,7 +320,7 @@ def product(p):
         b += f'<section class="band"><div class="wrap"><div class="head"><h2>Yakından</h2><p>{e(p["detail_intro"])}</p></div><div class="trio">{trio(det)}</div></div></section>\n'
     if use:
         b += f'<section><div class="wrap"><div class="head"><h2>Hayatın içinde</h2><p>{e(p["use_intro"])}</p></div><div class="trio">{trio(use)}</div></div></section>\n'
-    b += f'<section class="band"><div class="wrap"><div class="head"><h2>Koleksiyonun devamı</h2><a class="link" href="index.html#koleksiyon">Tümünü gör</a></div><div class="grid">{"".join(card(o) for o in others)}</div></div></section>\n'
+    b += f'<section class="band"><div class="wrap"><div class="head"><h2>{"Spacehugo Pets" if pet else "Koleksiyonun devamı"}</h2><a class="link" href="{"pets.html" if pet else "index.html#koleksiyon"}">Tümünü gör</a></div><div class="grid">{"".join(card(o) for o in others)}</div></div></section>\n'
     b += footer()
     write(f"urun-{pid}.html", b)
     return True
@@ -380,6 +389,41 @@ def pages():
     write("404.html", b)
 
 
+def pets_page():
+    built = [p for p in PETS if photo(p["id"], "c1-front")]
+    if not built:
+        return []
+    hero, _ = first("sirius", "c4-airport", "c1-front")
+    peek, _ = first("lyra", "c2-peek", "c4-street")
+    b = head("Spacehugo Pets · Köpek taşıma çantaları", "Spacehugo Pets: kabine sığan ve şehirde taşınan, sessiz lüks köpek taşıma çantaları.", "pets.html")
+    b += header("pets.html")
+    b += f"""<section class="hero" style="padding:0">
+<div class="txt"><span class="kicker">Yeni · Spacehugo Pets</span>
+<h1>Dostun da yanında, stilin de.</h1>
+<p class="lead">Bebek çantalarımızın malzemesi, açık altın detayları ve düzeni şimdi köpekler için: uçakta koltuk altına sığan Sirius ve şehirde omuzda taşınan Lyra.</p>
+<div class="acts"><a class="btn" href="#pets-koleksiyon">Modelleri gör</a><a class="btn ghost" href="{e(CFG['instagram'])}" rel="noopener">Haber al</a></div></div>
+<figure>{img(hero, "Havalimanında bavulun üstünde Sirius, file pencereden bakan küçük bir köpek", "(max-width:900px) 100vw, 55vw", lazy=False)}</figure>
+</section>
+<section id="pets-koleksiyon"><div class="wrap">
+<div class="head"><h2>İki model</h2><p>Numune aşamasında. Ölçüler, en fazla köpek ağırlığı ve havayolu bilgisi her sayfada açıkça yazılı.</p></div>
+<div class="grid">{"".join(card(p, True) for p in built)}</div>
+</div></section>
+<section class="band"><div class="wrap split">
+<figure>{img(peek, "Lyra'nın açık file üst bandından başını çıkaran bir Malta terrier", "(max-width:900px) 100vw, 50vw")}</figure>
+<div class="txt"><span class="kicker">Güven</span><h2>Önce dostunun rahatı.</h2>
+<ul class="feats"><li><b>Sarkmayan taban</b><span>Çıkarılabilir taban levhası; dostun yumuşak ama sağlam bir zeminde durur.</span></li>
+<li><b>Yıkanır peluş yastık</b><span>Hafızalı köpük, makinede yıkanan kılıf.</span></li>
+<li><b>Emniyet kordonu ve kilitli fermuar</b><span>İçteki kordon göğüs tasmasına takılır; fermuar çekecekleri deri tırnağa kilitlenir.</span></li>
+<li><b>Üç yönden hava</b><span>Tırnağa dayanıklı ince file; Sirius'ta gizlilik perdesi.</span></li></ul></div>
+</div></section>
+"""
+    b += footer()
+    write("pets.html", b)
+    for p in built:
+        product(p, PETS)
+    return [p["id"] for p in built]
+
+
 def statics(built):
     for f in ("spacehugo-wordmark-charcoal.svg", "spacehugo-wordmark-linen.svg", "hugo-seal.svg"):
         shutil.copy(BRAND / f, DIST / "img" / f)
@@ -392,6 +436,8 @@ def statics(built):
     crop.resize((1200, 630), Image.LANCZOS).save(DIST / "img/og.jpg", quality=82, optimize=True)
     base = CFG["base_url"].rstrip("/")
     urls = ["", "hikayemiz.html", "iletisim.html", "kvkk.html", "cerez.html"] + [f"urun-{p}.html" for p in built]
+    if (DIST / "pets.html").exists():
+        urls.append("pets.html")
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                       "".join(f"<url><loc>{base}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
@@ -405,6 +451,7 @@ if __name__ == "__main__":
         product(next(x for x in PRODUCTS if x["id"] == p))  # rebuild so "others" only lists built products
     home()
     pages()
+    built += pets_page()
     statics(built)
     for k, v in CFG["product_links"].items():
         if not v:

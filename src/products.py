@@ -151,3 +151,42 @@ PRODUCTS = [
              ("c4-cafe", "Kafede", "Kısa bir mola, iki iş birden.")],
     ),
 ]
+
+# Spacehugo Pets: dog carriers (patterns: spacehugo-rapor kalip/sirius, kalip/lyra). Not on sale yet ("soon").
+PETS = [
+    dict(
+        id="sirius", name="Sirius", type="Köpek taşıma çantası · kabin", main_color="Kakao", soon=True,
+        colors=["Kakao", "Kum", "Siyah", "Adaçayı"], hover=["c4-airport"],
+        meta="Sirius: Türk Hava Yolları kabin ölçüsüne göre tasarlanmış lüks köpek taşıma çantası. Sarkmayan taban, yıkanır peluş yastık, emniyet kordonu, gizlilik perdesi ve bavul geçişi.",
+        lead="Uçakta koltuk altına, yolda bavulun üstüne. Sirius, Türk Hava Yolları'nın kabin ölçüsüne göre çizildi; dostun içinde rahat, sen dışında şık.",
+        features=["39 × 27 × 22,5 cm: THY kabin sınırının (40 × 30 × 23 cm) altında", "6 kg'a kadar köpekler için",
+                  "Ön yüzde file pencere ve yukarı sarılan gizlilik perdesi", "Üstte ve iki uçta tırnağa dayanıklı file; üç yönden hava",
+                  "Çıkarılabilir taban levhası: taban sarkmaz", "Makinede yıkanan peluş yastık, hafızalı köpük",
+                  "İç emniyet kordonu ve fırdöndü kanca", "Köpeğin açamayacağı kilitli fermuar çekecekleri",
+                  "Arkada bavul geçişi; uçları kapanınca pasaport ve aşı karnesi cebi", SIG],
+        specs=[("Ölçü", "39 × 27 × 22,5 cm"), ("Köpek", "En fazla 6 kg"), ("Malzeme", "Mat naylon twill, vegan deri detaylar, evcil file"),
+               ("Renkler", "Kakao, kum, siyah, adaçayı"), ("Durum", "Numune aşamasında; havayolu uyumu numunede ölçülecek")],
+        gallery=gallery("Sirius", "Kakao", [("c4-airport", "Havalimanında bavulun üstünde Sirius")]),
+        detail_intro="Yolculuğu dostun için sakin, senin için kolay yapan ayrıntılar.",
+        details=[("c2-inside", "Yumuşak ve güvenli iç", "Peluş yastık, sarkmayan taban ve göğüs tasmasına takılan emniyet kordonu.")],
+        use_intro="Havalimanından kabine.",
+        use=[("c4-airport", "Havalimanında", "Bavul koluna geçer, eller serbest."), ("c4-cabin", "Uçakta", "Koltuk altına sığar; üst file ile dostun seni görür.")],
+    ),
+    dict(
+        id="lyra", name="Lyra", type="Köpek taşıma çantası · şehir", main_color="Krem", soon=True,
+        colors=["Krem", "Konyak", "Siyah", "Kum"], hover=["c4-street"],
+        meta="Lyra: el çantası görünümlü, mat vegan deri köpek taşıma çantası. File üst bant, emniyet kordonu, sarkmayan taban ve yıkanır peluş yastık.",
+        lead="Kafede, sokakta, alışverişte. Lyra bir el çantası gibi görünür; üstündeki file bandı açınca dostun başını çıkarıp dünyayı izler.",
+        features=["Mikrofiber tabanlı, mat vegan deri; yuvarlak el çantası formu", "4 kg'a kadar köpekler için",
+                  "Fermuarla açılan file üst bant ve arkada file pencere", "Çıkarılabilir taban levhası: taban sarkmaz",
+                  "Makinede yıkanan peluş yastık", "İç emniyet kordonu ve fırdöndü kanca",
+                  "Yuvarlak deri saplar ve çıkarılabilir ince deri omuz askısı", "Gizli mıknatıslı ön cep", SIG],
+        specs=[("Ölçü", "38 × 19 × 27 cm"), ("Köpek", "En fazla 4 kg"), ("Yüzey", "Mikrofiber tabanlı vegan deri, evcil file"),
+               ("Renkler", "Krem, konyak, siyah, kum"), ("Durum", "Numune aşamasında")],
+        gallery=gallery("Lyra", "Krem", [("c4-street", "Sokakta omuzda Lyra")]),
+        detail_intro="Bir el çantasının içinde güvenli bir yuva.",
+        details=[("c2-peek", "File üst bant", "Fermuarı aç, dostun başını çıkarsın; emniyet kordonu atlamasını önler.")],
+        use_intro="Şehrin içinde birlikte.",
+        use=[("c4-street", "Sokakta", "Omuzda hafif, dostun yanında."), ("c4-cafe", "Kafede", "Yanındaki sandalyede, sakin.")],
+    ),
+]
