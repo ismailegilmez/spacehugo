@@ -390,9 +390,9 @@ def pages():
 
 
 CLIMATE = [
-    ("c3-mevsim", "Mevsim kapağı", "Yan kapıya mıknatısla takılır. Kış yüzü kapitone ve yalıtımlı, yaz yüzü ısı yansıtan ve delikli.", "Yan kapıda yarısı açılmış kapitone mevsim kapağı"),
-    ("c3-tente", "Güneş tentesi", "Üst kapağın deri siperi yazın iki katlanır kolla gölge yapar; kışın kapanır.", "Üst kapağın üzerinde açık güneş tentesi"),
-    ("c3-gosterge", "Konfor göstergesi", "İçerinin sıcaklığı rakamsız üç renkle: soğuk, uygun, sıcak.", "Çantanın yanında küçük kadranlı konfor göstergesi"),
+    ("c3-yan", "İkiz yan kapı", "Rampa gibi inen file kapı, üstünde kapitone deri perde: iner, yarıya ya da tam sarılır.", "Yarıya sarılmış deri perdenin altında file kapıdan bakan köpek"),
+    ("c3-ust", "Kelebek kapaklar", "File kapak arkaya, deri kapak öne açılır; deri kapak iki kolla kalkıp güneş tentesi olur.", "Üstte file kapak kapalı, deri kapak tente gibi kalkmış"),
+    ("c3-kis", "Kış ve uyku", "Deri kapaklar kapalı, arka file pencere açık: sıcak, karanlık, sakin.", "Karlı pencere önünde deri kapakları kapalı çanta"),
     ("c3-yuva", "Kış yuvası", "Termal iç duvar, yorgan gibi kapanan peluş battaniye, yastık altında iklim pedi.", "Üstten açık çantada battaniyenin altında uyuyan köpek"),
 ]
 
@@ -408,7 +408,7 @@ def pets_page():
     b += f"""<section class="hero" style="padding:0">
 <div class="txt"><span class="kicker">Yeni · Spacehugo Pets</span>
 <h1>Dostun da yanında, stilin de.</h1>
-<p class="lead">Bebek çantalarımızın malzemesi ve açık altın detayları şimdi köpekler için: yandan ve üstten açılan, kışın sıcak yazın serin tutan iki doktor çantası. Uçakta koltuk altına sığan Sirius, şehirde elde taşınan Lyra.</p>
+<p class="lead">Bebek çantalarımızın malzemesi ve açık altın detayları şimdi köpekler için: her açılışında bir file, bir deri kapak olan iki doktor çantası. Uçakta koltuk altına sığan Sirius, şehirde elde taşınan Lyra.</p>
 <div class="acts"><a class="btn" href="#pets-koleksiyon">Modelleri gör</a><a class="btn ghost" href="{e(CFG['instagram'])}" rel="noopener">Haber al</a></div></div>
 <figure>{img(hero, "Havalimanında bavulun üstünde Sirius, file pencereden bakan küçük bir köpek", "(max-width:900px) 100vw, 55vw", lazy=False)}</figure>
 </section>
@@ -425,7 +425,7 @@ def pets_page():
 <li><b>Sarkmayan taban, yıkanır yastık</b><span>Çıkarılabilir taban levhası, hafızalı köpüklü peluş yastık.</span></li></ul></div>
 </div></section>
 <section><div class="wrap">
-<div class="head"><h2>Kışın sıcak, yazın serin.</h2><p>Dört iklim detayı, iki modelde de. Görseller kakao renk Lyra; etkileri numunede ölçülecek.</p></div>
+<div class="head"><h2>Her açılışta iki kapak.</h2><p>Biri file, biri deri; ayrı ayrı ya da birlikte. Yazın file, kışın ve uykuda deri. İki modelde de; etkileri numunede ölçülecek.</p></div>
 <div class="grid">{"".join(f'<figure class="card"><div class="im">{img(photo("lyra", s), a, "(max-width:900px) 50vw, 25vw")}</div><figcaption><b>{e(tt)}</b><br>{e(d)}</figcaption></figure>' for s, tt, d, a in CLIMATE if photo("lyra", s))}</div>
 </div></section>
 """
