@@ -20,7 +20,7 @@ FAM = "Ayrı gözler: ısı yalıtımlı biberon gözleri, içi silinebilir emzi
 
 PRODUCTS = [
     dict(
-        id="luna-lux", name="Luna Lux", type="Bebek bakım sırt çantası", main_color="Kum",
+        id="luna-lux", short="Mat vegan deri, öne açılan kapak", group="bag", name="Luna Lux", type="Bebek bakım sırt çantası", main_color="Kum",
         colors=["Kum", "Kakao", "Siyah", "Gül kurusu"], hover=["c3-nursery"],
         meta="Luna Lux: mat, ince damarlı vegan deri bebek bakım sırt çantası. Isı yalıtımlı biberon gözleri, açık renk imza astar, hafızalı köpüklü alt açma pedi ve metal kancalı puset askılarıyla.",
         lead="Kum rengi mat vegan derisi, açık altın detayları ve öne açılan kapağıyla Luna Lux, bir bebek çantasından çok iyi bir çanta. İçinde her şeyin bir yeri var; dışında yalnızca sakin bir şıklık.",
@@ -40,7 +40,7 @@ PRODUCTS = [
              ("c4-pram", "Parkta", "Metal kancalı puset askılarıyla arabada sabit durur.")],
     ),
     dict(
-        id="luna", name="Luna", type="Bebek bakım sırt çantası", main_color="Siyah",
+        id="luna", short="Naylon twill, ayrılabilen biberon kılıfı", group="bag", name="Luna", type="Bebek bakım sırt çantası", main_color="Siyah",
         colors=["Siyah", "Gece mavisi", "Adaçayı", "Kum"], hover=["c3-armchair", "c3-bench"],
         meta="Luna: naylon twill ve vegan deri detaylı bebek bakım sırt çantası. Ayrılabilen ısı yalıtımlı biberon kılıfı, açık renk imza astar ve kutudan çıkan setiyle.",
         lead="Luna, kalabalık bir günü sadeleştirmek için tasarlandı. Mat naylon gövdesi suyu iter, deri detayları zamanla güzelleşir; ayrılabilen biberon kılıfıyla sabah çıkarken tek elle hazırsın.",
@@ -60,7 +60,7 @@ PRODUCTS = [
              ("c4-car", "Yolda", "Arka koltukta, bebeğinin hemen yanında.")],
     ),
     dict(
-        id="nova", name="Nova", type="Bebek bakım sırt çantası", main_color="Adaçayı",
+        id="nova", short="Bavul gibi tam açılır, 8 iç göz", group="bag", name="Nova", type="Bebek bakım sırt çantası", main_color="Adaçayı",
         colors=["Adaçayı", "Gece mavisi", "Siyah", "Kum"], hover=["c3-hallway", "c4-market"],
         meta="Nova: bavul gibi tam açılan bebek bakım sırt çantası. Mat naylon gövde, konyak vegan deri saplar, açık renk imza astar ve 8 iç göz.",
         lead="Nova bir bavul gibi tam açılır; her şeyi tek bakışta görür, aradığını saniyeler içinde bulursun. Adaçayı yeşili gövdesi ve konyak deri detaylarıyla şehirde de seyahatte de yanında.",
@@ -80,7 +80,7 @@ PRODUCTS = [
              ("c4-door", "Evden çıkarken", "Deri saplarından tutup yola koyul.")],
     ),
     dict(
-        id="vega", name="Vega", type="Bebek bakım sırt çantası", main_color="Konyak",
+        id="vega", short="Vegan deri set: mini el ve kirli çantası", group="bag", name="Vega", type="Bebek bakım sırt çantası", main_color="Konyak",
         colors=["Konyak", "Krem", "Siyah", "Kakao"], hover=["c3-console", "c4-stroll"],
         meta="Vega: yumuşak hatlı, mat vegan deri bebek bakım sırt çantası seti. Hafızalı köpüklü alt açma pedi, mini el çantası, kirli çantası ve metal kancalı puset askılarıyla.",
         lead="Vega'nın yumuşak kubbe hatları ve konyak rengi vegan derisi, bebek çantasını şehirde taşınacak şık bir sırt çantasına dönüştürür. Setiyle günün her anına hazır: alt açma pedi, mini el çantası, kirli çantası ve puset askıları.",
@@ -99,7 +99,7 @@ PRODUCTS = [
              ("c4-cafe", "Kafede", "Kısa bir mola.")],
     ),
     dict(
-        id="orbit", name="Orbit", type="Termal yemek çantası", main_color="Gül kurusu",
+        id="orbit", short="Naylon twill, 4–6 saat termal", group="lunch", name="Orbit", type="Termal yemek çantası", main_color="Gül kurusu",
         colors=["Gül kurusu", "Adaçayı", "Kum", "Gece mavisi"], hover=["c3-kitchen", "c3-pram"],
         meta="Orbit: yemeği yaklaşık 4–6 saat sıcak ya da soğuk tutan termal yemek çantası. Mat naylon gövde, deri sargılı saplar, açık altın donanım. 29 × 21 × 14 cm.",
         lead="Bebeğinin öğünü de seninki de yola hazır. Orbit'in termal astarı yemeği hava koşullarına göre yaklaşık 4–6 saat sıcak ya da soğuk tutar; gül kurusu rengi ve açık altın detaylarıyla her çantanın yanına yakışır.",
@@ -116,7 +116,7 @@ PRODUCTS = [
              ("c4-kitchen", "Evde", "Sabah hazırlığı birkaç dakikada.")],
     ),
     dict(
-        id="orbit-lux", name="Orbit Lux", type="Termal yemek çantası", main_color="Krem",
+        id="orbit-lux", short="Mat vegan deri, 4–6 saat termal", group="lunch", name="Orbit Lux", type="Termal yemek çantası", main_color="Krem",
         colors=["Krem", "Konyak", "Kakao", "Siyah"], hover=["c3-kitchen", "c4-picnic"],
         meta="Orbit Lux: mat vegan deri termal yemek çantası. Isı yalıtımlı astar, gizli mıknatıslı kapaklı ön cep ve açık altın klipsli deri omuz askısı.",
         lead="Orbit'in pratikliği, krem rengi mat vegan deri ve açık altın detaylarla. Bebeğinin öğünü de seninki de şık bir çantada, sıcak ya da soğuk.",
@@ -133,7 +133,7 @@ PRODUCTS = [
              ("c4-office", "İşte", "Öğle arası kendi yemeğinle.")],
     ),
     dict(
-        id="atlas", name="Atlas", type="Laptop ve bebek bakım sırt çantası", main_color="Gece mavisi",
+        id="atlas", short="15,6 inç laptop bölmesi", group="bag", name="Atlas", type="Laptop ve bebek bakım sırt çantası", main_color="Gece mavisi",
         colors=["Gece mavisi", "Siyah", "Kum", "Adaçayı"], hover=["c3-desk", "c3-window"],
         meta="Atlas: 15,6 inçe kadar laptoplar için süngerli bölmeli, naylon twill iş ve bebek bakım sırt çantası. Vegan deri detaylar, valiz geçişi, açık altın donanım. 42 × 40 × 14 cm.",
         lead="Çalışan annenin tek çantası. Atlas bilgisayarı, matarayı ve bebeğin eşyalarını sade, tek renk bir gövdede düzenler; toplantıya da parka da aynı şıklıkla girer.",
@@ -157,7 +157,7 @@ PRODUCTS = [
 # Spacehugo Pets: dog carriers (patterns: spacehugo-rapor kalip/sirius, kalip/lyra). Not on sale yet ("soon").
 PETS = [
     dict(
-        id="sirius", name="Sirius", type="Köpek taşıma çantası · kabin", main_color="Kakao", soon=True,
+        id="sirius", short="THY kabin ölçüsü, 6 kg'a kadar", group="pet", name="Sirius", type="Köpek taşıma çantası · kabin", main_color="Kakao", soon=True,
         colors=["Kakao", "Kum", "Siyah", "Adaçayı"], hover=["c4-airport"],
         meta="Sirius: Türk Hava Yolları kabin ölçüsüne göre tasarlanmış lüks köpek taşıma çantası. Aşağı inen file yan kapı, üstten açılan oval file, bavul geçişi.",
         lead="Uçakta koltuk altına, yolda bavulun üstüne. Sirius'un yan kapısı düz yere iner, dostun kendi yürüyerek girer; üstteki oval file açılınca başını çıkarır.",
@@ -169,7 +169,7 @@ PETS = [
                   "Çıkarılabilir taban levhası, makinede yıkanan peluş yastık", "İç emniyet kordonu, köpeğin açamayacağı kilitli fermuar çekecekleri",
                   "Arkada bavul geçişi; uçları kapanınca pasaport ve aşı karnesi cebi", SIG],
         specs=[("Ölçü", "39 × 27 × 22,5 cm"), ("Köpek", "En fazla 6 kg"), ("Malzeme", "Mat naylon twill, vegan deri detaylar, kare gözlü evcil file"),
-               ("Renkler", "Kakao, kum, siyah, adaçayı"), ("Durum", "Numune aşamasında; havayolu uyumu numunede ölçülecek")],
+               ("Renkler", "Kakao, kum, siyah, adaçayı"), ("Durum", "Yakında; THY kabin uyumu ilk numunede ölçülerek doğrulanacak")],
         gallery=gallery("Sirius", "Kakao", [("c4-airport", "Havalimanında bavulun üstünde Sirius")]),
         detail_intro="Yolculuğu dostun için sakin, senin için kolay yapan ayrıntılar.",
         details=[("c2-inside", "Üstten açılan file", "Oval file açılır; peluş yastık, battaniye ve göğüs tasmasına takılan emniyet kordonu.")],
@@ -177,7 +177,7 @@ PETS = [
         use=[("c4-airport", "Havalimanında", "Bavul koluna geçer, eller serbest."), ("c4-cabin", "Uçakta", "Koltuk altına sığar; yan kapının filesinden dostun seni görür.")],
     ),
     dict(
-        id="lyra", name="Lyra", type="Köpek taşıma çantası · şehir", main_color="Krem", soon=True,
+        id="lyra", short="Şehir için, 4 kg'a kadar", group="pet", name="Lyra", type="Köpek taşıma çantası · şehir", main_color="Krem", soon=True,
         colors=["Krem", "Kakao", "Konyak", "Siyah"], hover=["c4-street"],
         meta="Lyra: doktor çantası formunda, mat vegan deri köpek taşıma çantası. Aşağı inen file yan kapı, üstten açılan oval file.",
         lead="Kafede, sokakta, alışverişte. Lyra bir doktor çantası gibi görünür; yan kapısı düz yere iner, üstteki oval fileden dostun başını çıkarıp dünyayı izler.",
@@ -188,7 +188,7 @@ PETS = [
                   "Çıkarılabilir taban levhası, makinede yıkanan peluş yastık", "İç emniyet kordonu, kilitli fermuar çekecekleri",
                   "Yuvarlak deri saplar, deri bagaj etiketi, çıkarılabilir ince deri omuz askısı", SIG],
         specs=[("Ölçü", "42 × 25 × 28 cm"), ("Köpek", "En fazla 4 kg"), ("Yüzey", "Mikrofiber tabanlı vegan deri, kare gözlü evcil file"),
-               ("Renkler", "Krem, kakao, konyak, siyah"), ("Durum", "Numune aşamasında")],
+               ("Renkler", "Krem, kakao, konyak, siyah"), ("Durum", "Yakında")],
         gallery=gallery("Lyra", "Krem", [("c4-street", "Sokakta elde Lyra")]),
         detail_intro="Bir doktor çantasının içinde güvenli bir yuva.",
         details=[("c2-peek", "Üstten açılan file", "Fermuarı aç, dostun başını çıkarsın; emniyet kordonu atlamasını önler."),

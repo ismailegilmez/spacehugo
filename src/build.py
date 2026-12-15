@@ -61,7 +61,7 @@ def compare(pid, name):
     sz = "(max-width:900px) 92vw, 46vw"
     return (f'<div class="ba" style="--pos:50%">{img(empty, name + " boş, bütün gözleri görünüyor", sz)}'
             f'<div class="ba-top">{img(full, name + " dolu, her şey kendi gözünde", sz)}</div>'
-            '<span class="ba-tag l">Dolu</span><span class="ba-tag r">Boş</span><span class="ba-line" aria-hidden="true"></span>'
+            '<span class="ba-tag l">Dolu</span><span class="ba-tag r">Boş</span><span class="ba-line" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 12" width="22" height="11"><path d="M7 1 2 6l5 5M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></span>'
             f'<input type="range" min="0" max="100" value="50" aria-label="{e(name)}: dolu ve boş hâlini karşılaştır" '
             'oninput="this.parentNode.style.setProperty(\'--pos\',this.value+\'%\')"></div>')
 
@@ -81,25 +81,65 @@ def inside_section(p, band=False):
     t = INSIDE.get(p["id"], INSIDE_BAG)
     cls = ' class="band"' if band else ""
     return (f'<section{cls}><div class="wrap split ba-split"><div>{c}</div><div>'
-            f'<span class="kicker">İçine bak</span><h2>Dolu da düzenli, boş da.</h2><p>{e(t)}</p></div></div></section>\n')
+            f'<h2>Dolu da düzenli, boş da.</h2><p class="lead">{e(t)}</p></div></div></section>\n')
 
 
 # ---------- shared parts ----------
 def buy_block(p):
     if p.get("soon"):
-        return (f'<a class="btn" href="{e(CFG["instagram"])}" rel="noopener">Yakında · Haber al</a>'
-                '<p class="fine">Numune aşamasında. Çıktığında ilk sen duy: Instagram\'dan bize yaz.</p>')
-    return (f'<a class="btn" href="{e(buy_url(p))}" rel="noopener">Trendyol\'da incele</a>'
-            '<p class="fine">Satın alma, kargo ve iade Trendyol güvencesiyle.</p>')
+        return (ext(CFG["instagram"], "Instagram'da takip et", "btn")
+                + '<p class="fine">Yakında. Çıktığında ilk Instagram\'da duyuracağız.</p>')
+    direct = bool(CFG["product_links"].get(p["id"]))
+    return (ext(buy_url(p), "Trendyol'da incele" if direct else "Trendyol mağazasında gör", "btn")
+            + '<p class="fine">' + ("" if direct else "Trendyol'daki Spacehugo mağazası açılır; modeli oradan seçersin. ")
+            + 'Satın alma, kargo ve iade Trendyol güvencesiyle.</p>')
+
+
+def sticky_buy(p):
+    """Phone-only bar that keeps the way to Trendyol in view while the page scrolls."""
+    if p.get("soon"):
+        act = ext(CFG["instagram"], "Takip et", "btn")
+    else:
+        act = ext(buy_url(p), "Trendyol'da gör", "btn")
+    return f'<div class="buybar" aria-label="{e(p["name"])} satın alma"><div><b>{e(p["name"])}</b><span>{e(p["short"])}</span></div>{act}</div>\n'
+
+
+ARROW = ('<svg class="out" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">'
+         '<path d="M3.5 2.5h6v6M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>')
+
+
+def ext(url, label, cls="", arrow=True):
+    """A link that leaves the site (Trendyol, Instagram): opens in a new tab and says so."""
+    c = f' class="{cls}"' if cls else ""
+    return (f'<a{c} href="{e(url)}" target="_blank" rel="noopener">{label}{ARROW if arrow else ""}'
+            '<span class="sr"> (yeni sekmede açılır)</span></a>')
 
 
 def buy_url(p):
     return CFG["product_links"].get(p["id"]) or CFG["store_url"]
 
 
-def swatches(names, on=None):
-    return '<span class="sw">' + "".join(
-        f'<i style="background:{COLORS[n]}" title="{e(n)}"{" class=on" if n == on else ""}></i>' for n in names) + "</span>"
+def swatches(names):
+    """Small colour dots on cards (decorative; the card itself is the link)."""
+    return '<span class="sw" aria-hidden="true">' + "".join(f'<i style="background:{COLORS[n]}"></i>' for n in names) + "</span>"
+
+
+def tones(names, shown):
+    """The colour range on a product page, as a plain list (not a picker: photos show one colour)."""
+    li = "".join(f'<li><i style="background:{COLORS[n]}"></i>{e(n)}</li>' for n in names)
+    return (f'<div class="colors"><small>Fotoğraflardaki renk: <b>{e(shown)}</b> · {len(names)} renkte üretilir</small>'
+            f'<ul class="tones">{li}</ul></div>')
+
+
+NUDGE = """<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+const b=en.target,i=b.querySelector('input'),k=[50,38,62,50];let s=null;
+const f=t=>{s??=t;const p=Math.min((t-s)/1400,1),seg=Math.min(Math.floor(p*3),2),q=p*3-seg,e=1-Math.pow(1-q,3),v=k[seg]+(k[seg+1]-k[seg])*e;
+if(i.dataset.touched)return;b.style.setProperty('--pos',v+'%');i.value=v;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+document.querySelectorAll('.ba').forEach(b=>{b.querySelector('input').addEventListener('pointerdown',e=>e.target.dataset.touched=1);io.observe(b)})})();
+</script>
+"""
 
 
 def head(title, desc, path, extra=""):
@@ -137,13 +177,13 @@ NAV = [("index.html#koleksiyon", "Koleksiyon"), ("pets.html", "Pets"), ("hikayem
 
 def header(cur=""):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for h, t in NAV)
-    panel = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV) + f'<a href="{e(CFG["store_url"])}" rel="noopener">Trendyol mağazası</a>'
-    return f"""<a class="note" style="display:block;text-decoration:none" href="{e(CFG['store_url'])}" rel="noopener">Spacehugo ürünleri Trendyol mağazamızda</a>
+    panel = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV) + ext(CFG["store_url"], "Trendyol mağazası")
+    return f"""{ext(CFG['store_url'], "Spacehugo ürünleri Trendyol mağazamızda", "note")}
 <header><div class="wrap bar">
 <details class="menu"><summary aria-label="Menü"><span></span></summary><nav class="panel" aria-label="Mobil menü">{panel}</nav></details>
 <nav aria-label="Ana menü">{nav}</nav>
 <a class="brand" href="index.html" aria-label="Spacehugo ana sayfa"><img class="light-only" src="img/spacehugo-wordmark-charcoal.svg" alt="spacehugo" width="168" height="28"><img class="dark-only" src="img/spacehugo-wordmark-linen.svg" alt="spacehugo" width="168" height="28"></a>
-<div class="tools"><a class="hide-m" href="{e(CFG['instagram'])}" rel="noopener">Instagram</a><a class="hide-m" href="{e(CFG['store_url'])}" rel="noopener">Mağaza</a></div>
+<div class="tools"><span class="hide-m">{ext(CFG['instagram'], "Instagram", arrow=False)}</span>{ext(CFG['store_url'], "Mağaza", "btn sm")}</div>
 </div></header>
 <main id="main">
 """
@@ -156,14 +196,14 @@ def footer():
 <div class="foot">
 <div class="about"><img class="brandimg light-only" src="img/spacehugo-wordmark-charcoal.svg" alt="spacehugo" width="170" height="29"><img class="brandimg dark-only" src="img/spacehugo-wordmark-linen.svg" alt="spacehugo" width="170" height="29">
 <p>Stil sahibi anneler, mutlu bebekler. Günün her anına eşlik eden bebek bakım çantaları.</p>
-<img class="seal" src="img/hugo-seal.svg" alt="Hugo" width="44" height="44"></div>
+<img class="seal" src="img/hugo-seal.svg" alt="Hugo, Spacehugo'nun mührü" width="56" height="56"></div>
 <div><h4>Koleksiyon</h4><ul>{prods}</ul></div>
-<div><h4>Yardım</h4><ul><li><a href="index.html#sss">Sık sorulan sorular</a></li><li><a href="iletisim.html">İletişim</a></li><li><a href="{e(CFG['store_url'])}" rel="noopener">Trendyol mağazası</a></li></ul></div>
-<div><h4>Takip et</h4><ul><li><a href="{e(CFG['instagram'])}" rel="noopener">Instagram</a></li><li><a href="{e(CFG['facebook'])}" rel="noopener">Facebook</a></li></ul></div>
+<div><h4>Yardım</h4><ul><li><a href="index.html#sss">Sık sorulan sorular</a></li><li><a href="iletisim.html">İletişim</a></li><li>{ext(CFG['store_url'], "Trendyol mağazası")}</li></ul></div>
+<div><h4>Takip et</h4><ul><li>{ext(CFG['instagram'], "Instagram")}</li><li>{ext(CFG['facebook'], "Facebook")}</li></ul></div>
 </div>
 <div class="legal"><span>© {date.today().year + (1 if date.today().month == 12 else 0)} Spacehugo. Tüm hakları saklıdır.</span><span><a href="kvkk.html">KVKK aydınlatma metni</a> · <a href="cerez.html">Çerez politikası</a></span></div>
 </div></footer>
-</body>
+{NUDGE}</body>
 </html>
 """
 
@@ -177,7 +217,7 @@ def card(p, eager=False):
     b, _ = first(p["id"], *p["hover"])
     imgs = img(a, f'{p["name"]}, {p["main_color"]}', "(max-width:1100px) 50vw, 25vw", lazy=not eager) + img(b, f'{p["name"]} ortamda', "(max-width:1100px) 50vw, 25vw")
     return f"""<a class="card" href="urun-{p['id']}.html"><div class="im">{imgs}</div>
-<div><h3>{e(p['name'])}</h3><div class="meta"><span>{e(p['type'])}</span>{swatches(p['colors'])}</div></div></a>"""
+<div class="cap"><h3>{e(p['name'])}</h3><p class="short">{e(p['short'])}</p><div class="meta"><span>{e(p['type'])}</span>{swatches(p['colors'])}</div></div></a>"""
 
 
 def hero_media(poster):
@@ -194,6 +234,16 @@ def hero_media(poster):
             f'style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><source src="video/hero.mp4" type="video/mp4"></video>')
 
 
+def fit_table(items):
+    """'Which bag for me': one row per model, facts from products.py only."""
+    spec = lambda p, k: next((v for kk, v in p["specs"] if kk == k), "")
+    rows = "".join(f'<tr><th scope="row"><a href="urun-{p["id"]}.html">{e(p["name"])}</a></th><td>{e(p["short"])}</td>'
+                   f'<td>{e(spec(p, "Ölçü"))}</td><td>{e(spec(p, "Yüzey") or spec(p, "Malzeme"))}</td></tr>' for p in items)
+    return ('<details class="fit"><summary>Hangisi bana uygun? Modelleri karşılaştır</summary><div class="scroll"><table>'
+            '<thead><tr><th scope="col">Model</th><th scope="col">Farkı</th><th scope="col">Ölçü</th><th scope="col">Malzeme</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div></details>')
+
+
 # ---------- pages ----------
 def home():
     ll = "luna-lux"
@@ -205,15 +255,18 @@ def home():
     ig = [first(*x)[0] for x in ((ll, "c3-nursery"), ("luna", "c4-stairs"), (ll, "c2-set"), ("atlas", "c4-commute"), (ll, "c3-hallway"), (ll, "c4-changing"))]
     ig = [x for x in ig if x][:4]
     faq = [
-        ("Spacehugo ürünlerini nereden satın alabilirim?", "Ürünlerimizin tamamı Trendyol'daki Spacehugo mağazasında. Ürün sayfalarındaki “Trendyol'da incele” düğmesi seni doğrudan ilgili ürüne götürür."),
+        ("Spacehugo ürünlerini nereden satın alabilirim?", "Ürünlerimizin tamamı Trendyol'daki Spacehugo mağazasında. Sitedeki Trendyol düğmeleri mağazamızı yeni sekmede açar; modeli oradan seçersin."),
         ("Kargo ve iade nasıl işliyor?", "Siparişin Trendyol üzerinden kargolanır. İade ve değişim, Trendyol'un iade koşullarına göre uygulama ya da site üzerinden yapılır."),
         ("Bebek bakım çantaları bebek arabasına takılabiliyor mu?", "Evet. Bütün bebek bakım çantalarımız, metal fırdöndü kancalı iki vegan deri puset askısıyla gelir. Cırtlı askılar gibi kaymaz; çanta asılıyken de gözlerine rahatça ulaşırsın."),
         ("Çantalarda hangi malzemeler kullanılıyor?", "Lux modellerde mikrofiber tabanlı, ince damarlı mat vegan deri; diğerlerinde mat, su itici naylon twill ve vegan deri detaylar. Fermuarlar YKK metal dişli, bütün metal detaylar fırçalanmış açık altın. İçte açık renk, silinebilir imza astarımız var; her şeyi kolayca görürsün."),
         ("Kutudan neler çıkıyor?", "Bebek bakım çantaları; hafızalı köpüklü alt açma pedi, iki puset askısı ve pamuklu toz torbasıyla, hediye kutusunda gelir. Vega'nın setinde ayrıca mini el çantası ve kirli çantası var."),
         ("Orbit yemeği ne kadar sıcak ya da soğuk tutar?", "Orbit'in termal astarı, dış hava koşullarına bağlı olarak yemeği yaklaşık 4–6 saat sıcak ya da soğuk tutar."),
         ("Atlas'a hangi boyutta bilgisayar sığar?", "15,6 inç ve daha küçük dizüstü bilgisayarlar için süngerli bir bölmesi vardır."),
+        ("Hangi çanta bana uygun?", "Tek çanta istiyorsan Luna Lux ya da Luna; her şeyi bir bakışta görmek istersen bavul gibi açılan Nova; alt açma pedi, mini el çantası ve kirli çantasıyla tam set istersen Vega; işe bilgisayarla gidiyorsan 15,6 inç laptop bölmeli Atlas. Ölçüler koleksiyonun altındaki tabloda."),
         ("Sorum burada yok, kime ulaşabilirim?", "Instagram'dan mesaj atabilir ya da e-posta gönderebilirsin; İletişim sayfasında tüm kanallar yazıyor."),
     ]
+    bags = [p for p in PRODUCTS if p["group"] == "bag"]
+    lunch = [p for p in PRODUCTS if p["group"] == "lunch"]
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Spacehugo", "url": CFG["base_url"],
           "logo": CFG["base_url"].rstrip("/") + "/img/spacehugo-wordmark-charcoal.svg", "sameAs": [CFG["instagram"], CFG["facebook"]]}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -222,21 +275,24 @@ def home():
     b = head("Spacehugo · Bebek bakım çantaları", "Stil sahibi anneler, mutlu bebekler. Spacehugo'nun sade ve şık bebek bakım çantaları, termal yemek çantası ve laptop sırt çantası.", "index.html", extra)
     b += header()
     b += f"""<section class="hero" style="padding:0">
-<div class="txt"><span class="kicker">Yeni koleksiyon · 2027</span>
+<div class="txt">
 <h1>Stil sahibi anneler, mutlu bebekler.</h1>
 <p class="lead">Yıllarca taşınacak bebek bakım çantaları: mat vegan deri, açık altın detaylar ve her şeyin yerini bilen bir iç düzen. Sen yalnızca gününe odaklan.</p>
-<div class="acts"><a class="btn" href="#koleksiyon">Koleksiyonu keşfet</a><a class="btn ghost" href="{e(CFG['store_url'])}" rel="noopener">Trendyol mağazası</a></div></div>
+<div class="acts"><a class="btn" href="#koleksiyon">Koleksiyonu keşfet</a>{ext(CFG['store_url'], "Trendyol mağazası", "btn ghost")}</div></div>
 <figure>{hero_media(hero)}</figure>
 </section>
 
 <section id="koleksiyon"><div class="wrap">
 <div class="head"><h2>Koleksiyon</h2><p>Bebek bakım çantalarından yemek ve laptop çantalarına, aynı sakin çizgide yedi model; her biri sekiz sakin renkten seçilmiş tonlarda.</p></div>
-<div class="grid">{"".join(card(p, i < 2) for i, p in enumerate(PRODUCTS))}</div>
+<h3 class="group">Bebek bakım sırt çantaları</h3>
+<div class="grid five">{"".join(card(p, i < 2) for i, p in enumerate(bags))}</div>
+{fit_table(bags)}
+<div class="grid lunch"><div class="lunch-txt"><h3 class="group">Termal yemek çantaları</h3><p>Bebeğinin öğünü de seninki de yaklaşık 4–6 saat sıcak ya da soğuk. Sırt çantasının yanına, bebek arabasına, omza.</p></div>{"".join(card(p) for p in lunch)}</div>
 </div></section>
 
 <section class="band"><div class="wrap split">
 <figure>{compare(ll, "Luna Lux") or img(inside, "Luna Lux'un açık ana gözünde düzenli duran müslin, bez ve biberon", "(max-width:900px) 100vw, 50vw")}</figure>
-<div class="txt"><span class="kicker">Tasarım</span><h2>Her şeyin bir yeri var.</h2>
+<div class="txt"><h2>Her şeyin bir yeri var.</h2>
 <p class="lead">Kaydırıp bak: aynı çanta dolu ve boş. Biberon, bez, ıslak mendil, telefonun. Spacehugo çantalarında her biri kendi gözünde bekler; aradığını tek elle bulursun.</p>
 <ul class="feats"><li><b>Isı yalıtımlı biberon gözleri</b><span>Biberonlar kendi bölmelerinde, sıcaklıkları korunarak taşınır.</span></li>
 <li><b>Açık renk imza astar</b><span>İçi aydınlık ve silinebilir; çantanın dibindeki emziği bile ilk bakışta görürsün.</span></li>
@@ -245,11 +301,14 @@ def home():
 <a class="link" href="urun-luna-lux.html">Luna Lux'u incele</a></div>
 </div></section>
 
-<figure class="wide">{img(wide, "Parkta bebek arabasının sapına asılı Luna Lux ve bebeğine eğilen anne", "100vw")}<figcaption>Luna Lux · Kum</figcaption></figure>
+<section class="pair-sec"><div class="wrap pair">
+<figure>{img(wide, "Parkta bebek arabasının sapına asılı Luna Lux ve bebeğine eğilen anne", "(max-width:700px) 100vw, 50vw")}<figcaption>Parkta · Luna Lux, kum</figcaption></figure>
+<figure>{img(first(ll, "c4-changing")[0], "Luna Lux'un alt açma pedinde bebeğinin bezini değiştiren anne", "(max-width:700px) 100vw, 50vw")}<figcaption>Evde · alt açma pedi setle gelir</figcaption></figure>
+</div></section>
 
 <section><div class="wrap split rev">
 <figure>{img(split2, "Orbit termal yemek çantasıyla piknikte anne ve bebeği" if orbit_use else "Luna Lux açıkken bebeğinin bezini değiştiren anne", "(max-width:900px) 100vw, 50vw")}</figure>
-<div class="txt"><span class="kicker">Orbit</span><h2>Öğün vakti, nerede olursan.</h2>
+<div class="txt"><h2>Öğün vakti, nerede olursan.</h2>
 <p class="lead">Orbit'in termal astarı bebeğinin mamasını da senin öğününü de yaklaşık 4–6 saat sıcak ya da soğuk tutar. Kısa sapları ve uzun askısıyla her çantanın yanına yakışır.</p>
 <a class="link" href="urun-orbit.html">Orbit'i incele</a></div>
 </div></section>
@@ -266,9 +325,9 @@ def home():
 </div></section>
 
 <section class="band"><div class="wrap">
-<div class="quote"><span class="kicker">{e(CFG['instagram_handle'])}</span><h2>Günün güzel anlarını birlikte paylaşalım.</h2>
-<a class="btn ghost" href="{e(CFG['instagram'])}" rel="noopener">Instagram'da takip et</a></div>
-<div class="ig" style="margin-top:48px">{"".join(f'<a href="{e(CFG["instagram"])}" rel="noopener">{img(x, "Spacehugo Instagram görseli", "(max-width:700px) 50vw, 25vw")}</a>' for x in ig)}</div>
+<div class="quote"><h2>Günün güzel anlarını birlikte paylaşalım.</h2>
+{ext(CFG['instagram'], "Instagram'da takip et · " + e(CFG['instagram_handle']), "btn ghost")}</div>
+<div class="ig" style="margin-top:48px">{"".join(f'<a href="{e(CFG["instagram"])}" target="_blank" rel="noopener">{img(x, "Spacehugo Instagram görseli (yeni sekmede açılır)", "(max-width:700px) 50vw, 25vw")}</a>' for x in ig)}</div>
 </div></section>
 """
     b += footer()
@@ -288,10 +347,11 @@ def product(p, pool=None):
     gal = "".join(f"<figure>{img(photo(pid, s), a, '(max-width:900px) 86vw, ' + ('56vw' if i == 0 else '28vw'), lazy=i > 0)}</figure>" for i, (s, a) in enumerate(shots))
     specs = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in p["specs"])
     feats = "".join(f"<li>{e(f)}</li>" for f in p["features"])
+    top4 = "".join(f"<li>{e(f)}</li>" for f in p["features"][:4])
     det = [(photo(pid, s), t, d) for s, t, d in p["details"] if photo(pid, s)]
     use = [(photo(pid, s), t, d) for s, t, d in p["use"] if photo(pid, s)]
     trio = lambda xs: "".join(f'<figure>{img(x, t, "(max-width:800px) 100vw, 33vw")}<figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>' for x, t, d in xs)
-    others = [o for o in pool if o["id"] != pid]
+    others = sorted((o for o in pool if o["id"] != pid), key=lambda o: o["group"] != p["group"])[:3]
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": CFG["base_url"]},
         {"@type": "ListItem", "position": 2, "name": p["name"], "item": CFG["base_url"].rstrip("/") + f"/urun-{pid}.html"}]}
@@ -302,13 +362,14 @@ def product(p, pool=None):
 <div class="pdp">
 <div class="gal" aria-label="{e(p['name'])} fotoğrafları">{gal}</div>
 <div class="info">
-<span class="kicker">{e(p['type'])}</span>
 <h1>{e(p['name'])}</h1>
+<p class="type">{e(p['type'])} · {e(p['short'])}</p>
 <p class="lead">{e(p['lead'])}</p>
-<div class="colors"><small>Renk: <b style="color:var(--ink);font-weight:500">{e(p['main_color'])}</b> · {len(p['colors'])} renk seçeneği</small>{swatches(p['colors'], p['main_color'])}</div>
+{tones(p['colors'], p['main_color'])}
 {buy_block(p)}
+<ul class="top4">{top4}</ul>
 <div class="acc">
-<details open><summary>Özellikler</summary><ul>{feats}</ul></details>
+<details><summary>Tüm özellikler</summary><ul>{feats}</ul></details>
 <details><summary>Ürün bilgileri</summary><dl>{specs}</dl></details>
 {"" if p.get("soon") else "<details><summary>Kargo ve iade</summary><p>Siparişin Trendyol üzerinden kargolanır. İade ve değişim Trendyol'un iade koşullarına göre yapılır.</p></details>"}
 </div>
@@ -320,9 +381,10 @@ def product(p, pool=None):
         b += f'<section class="band"><div class="wrap"><div class="head"><h2>Yakından</h2><p>{e(p["detail_intro"])}</p></div><div class="trio">{trio(det)}</div></div></section>\n'
     if use:
         b += f'<section><div class="wrap"><div class="head"><h2>Hayatın içinde</h2><p>{e(p["use_intro"])}</p></div><div class="trio">{trio(use)}</div></div></section>\n'
-    b += f'<section class="band"><div class="wrap"><div class="head"><h2>{"Spacehugo Pets" if pet else "Koleksiyonun devamı"}</h2><a class="link" href="{"pets.html" if pet else "index.html#koleksiyon"}">Tümünü gör</a></div><div class="grid">{"".join(card(o) for o in others)}</div></div></section>\n'
+    b += f'<section class="band"><div class="wrap"><div class="head"><h2>{"Spacehugo Pets" if pet else "Benzer modeller"}</h2><a class="link" href="{"pets.html" if pet else "index.html#koleksiyon"}">{"Pets sayfası" if pet else "Bütün koleksiyon"}</a></div><div class="grid three">{"".join(card(o) for o in others)}</div></div></section>\n'
+    b += sticky_buy(p)
     b += footer()
-    write(f"urun-{pid}.html", b)
+    write(f"urun-{pid}.html", b.replace("<body>", '<body class="pdp-page">', 1))
     return True
 
 
@@ -341,30 +403,31 @@ def blank(v, label):
 def pages():
     story, _ = first("luna-lux", "c3-nursery")
     text_page("hikayemiz.html", "Hikâyemiz", "Spacehugo, anneliğin ilk yıllarını şıklıktan ödün vermeden yaşamak isteyen kadınlar için bebek bakım çantaları tasarlar.", f"""
-<span class="kicker">Hikâyemiz</span><h1>Annelik bir telaş değil, yeni bir stil.</h1>
+<h1>Annelik bir telaş değil, yeni bir stil.</h1>
 <p class="lead">Spacehugo, anneliğin ilk yıllarını şıklıktan ödün vermeden yaşamak isteyen kadınlar için kuruldu.</p>
 <figure style="margin:40px 0">{img(story, "Bebek odasında meşe bankın üzerinde Luna Lux", "(max-width:760px) 100vw, 760px")}</figure>
 <p>Bebekle geçen bir gün; biberonlar, bezler, küçük oyuncaklar ve bitmeyen bir “bir şey unuttum mu?” sorusuyla dolu. Biz bu soruyu sadeleştirmek istedik. Her çantamız, içindekilerin kendi yerinde beklediği, dışarıdan ise sakin ve zarif görünen bir eşlikçi olarak tasarlandı.</p>
 <p>Moda ile işlevi birbirinin karşısına koymuyoruz. Yumuşak tonlar, sade biçimler ve özenli detaylar, sabah kahvesinden parktaki öğleden sonraya kadar aynı çantayla rahat hissetmen için.</p>
-<h2>Hugo</h2>
-<p>Mührümüzdeki kıvırcık dost Hugo, her çantamızın küçük imzası. Sevgiyle sarılmanın, “hug”ın, markamızdaki karşılığı.</p>
+<div class="hugo"><img src="img/hugo-seal.svg" alt="Hugo, Spacehugo'nun kıvırcık tüylü mührü" width="160" height="160">
+<div><h2>Hugo</h2>
+<p>Mührümüzdeki kıvırcık dost Hugo, her çantamızın küçük imzası. Sevgiyle sarılmanın, “hug”ın, markamızdaki karşılığı.</p></div></div>
 <h2>Bize ulaş</h2>
 <p>Önerilerini, sorularını ve çantanla en sevdiğin anları duymak isteriz. <a href="iletisim.html">İletişim sayfasından</a> bize yazabilirsin.</p>""", "hikayemiz.html")
 
     text_page("iletisim.html", "İletişim", "Spacehugo ile iletişime geç: Instagram, e-posta ve Trendyol mağaza mesajları.", f"""
-<span class="kicker">İletişim</span><h1>Buradayız.</h1>
+<h1>Buradayız.</h1>
 <p class="lead">Ürünlerimizle ilgili her sorunda sana yardımcı olmaktan mutluluk duyarız.</p>
 <div class="contact">
-<a href="{e(CFG['instagram'])}" rel="noopener"><b>Instagram</b><span>{e(CFG['instagram_handle'])} hesabına mesaj gönder.</span></a>
+<a href="{e(CFG['instagram'])}" target="_blank" rel="noopener"><b>Instagram</b><span>{e(CFG['instagram_handle'])} hesabına mesaj gönder.</span></a>
 <div><b>E-posta</b><span>{e(CFG['email'])}</span></div>
-<a href="{e(CFG['store_url'])}" rel="noopener"><b>Siparişler</b><span>Sipariş, kargo ve iade için Trendyol'daki mağaza mesajlarını kullan.</span></a>
-<a href="{e(CFG['facebook'])}" rel="noopener"><b>Facebook</b><span>Spacehugo sayfasını takip et.</span></a>
+<a href="{e(CFG['store_url'])}" target="_blank" rel="noopener"><b>Siparişler</b><span>Sipariş, kargo ve iade için Trendyol'daki mağaza mesajlarını kullan.</span></a>
+<a href="{e(CFG['facebook'])}" target="_blank" rel="noopener"><b>Facebook</b><span>Spacehugo sayfasını takip et.</span></a>
 </div>""", "iletisim.html")
 
     title = blank(CFG["company_title"], "company_title")
     addr = blank(CFG["company_address"], "company_address")
     text_page("kvkk.html", "KVKK aydınlatma metni", "Spacehugo kişisel verilerin korunması aydınlatma metni.", f"""
-<span class="kicker">Yasal</span><h1>KVKK aydınlatma metni</h1>
+<h1>KVKK aydınlatma metni</h1>
 <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca veri sorumlusu sıfatıyla {title} (“Spacehugo”) tarafından hazırlanmıştır. Adres: {addr}.</p>
 <h2>Bu sitede hangi veriler işlenir?</h2>
 <p>Bu web sitesi üyelik, sipariş ya da iletişim formu içermez; çerez veya ziyaretçi takip aracı kullanmaz. Siteyi gezerken senden kişisel veri toplamayız. Sitemizin barındırıldığı sunucu, güvenlik ve işletim amacıyla teknik erişim kayıtlarını (IP adresi, tarih ve saat, istenen sayfa) yasal süreler boyunca tutabilir.</p>
@@ -379,13 +442,13 @@ def pages():
 <p style="font-size:13px">Son güncelleme: {date.today().strftime('%d.%m.%Y')}</p>""")
 
     text_page("cerez.html", "Çerez politikası", "Spacehugo web sitesi çerez politikası.", """
-<span class="kicker">Yasal</span><h1>Çerez politikası</h1>
+<h1>Çerez politikası</h1>
 <p class="lead">Bu web sitesi çerez kullanmaz.</p>
 <p>Sitemizde reklam, analiz veya takip amaçlı çerez, piksel ya da benzeri bir teknoloji bulunmaz. Yazı tipleri ve görseller kendi sunucumuzdan yüklenir; ziyaretin üçüncü taraf hizmetlere aktarılmaz.</p>
 <p>Instagram, Facebook veya Trendyol bağlantılarına tıkladığında ilgili sitelere geçersin; bu sitelerin kendi çerez politikaları geçerlidir.</p>
 <p>İleride ölçüm veya reklam amaçlı çerez kullanmaya başlarsak bu politikayı güncelleyecek ve önceden onayını alacağız.</p>""")
 
-    b = head("Sayfa bulunamadı · Spacehugo", "Aradığın sayfa bulunamadı.", "404.html") + header() + """<article class="page" style="text-align:center"><span class="kicker">404</span><h1>Bu sayfa burada değil.</h1><p class="lead" style="margin:0 auto 32px">Aradığın sayfa taşınmış ya da kaldırılmış olabilir.</p><a class="btn" href="index.html">Ana sayfaya dön</a></article>\n""" + footer()
+    b = head("Sayfa bulunamadı · Spacehugo", "Aradığın sayfa bulunamadı.", "404.html") + header() + """<article class="page" style="text-align:center"><h1>Bu sayfa burada değil.</h1><p class="lead" style="margin:0 auto 32px">Aradığın sayfa taşınmış ya da kaldırılmış olabilir.</p><a class="btn" href="index.html">Ana sayfaya dön</a></article>\n""" + footer()
     write("404.html", b)
 
 
@@ -405,27 +468,27 @@ def pets_page():
     b = head("Spacehugo Pets · Köpek taşıma çantaları", "Spacehugo Pets: kabine sığan ve şehirde taşınan, sessiz lüks köpek taşıma çantaları.", "pets.html")
     b += header("pets.html")
     b += f"""<section class="hero" style="padding:0">
-<div class="txt"><span class="kicker">Yeni · Spacehugo Pets</span>
+<div class="txt">
 <h1>Dostun da yanında, stilin de.</h1>
 <p class="lead">Bebek çantalarımızın malzemesi, açık altın detayları ve sessiz şıklığı şimdi köpekler için: yan kapısı düz yere inen, üstten açılan iki doktor çantası. Uçakta koltuk altına sığan Sirius, şehirde elde taşınan Lyra.</p>
-<div class="acts"><a class="btn" href="#pets-koleksiyon">Modelleri gör</a><a class="btn ghost" href="{e(CFG['instagram'])}" rel="noopener">Haber al</a></div></div>
+<div class="acts"><a class="btn" href="#pets-koleksiyon">Modelleri gör</a>{ext(CFG['instagram'], "Instagram'da takip et", "btn ghost")}</div></div>
 <figure>{img(hero, "Havalimanında bavulun üstünde Sirius, file pencereden bakan küçük bir köpek", "(max-width:900px) 100vw, 55vw", lazy=False)}</figure>
 </section>
 <section id="pets-koleksiyon"><div class="wrap">
-<div class="head"><h2>İki model</h2><p>Numune aşamasında. Ölçüler, en fazla köpek ağırlığı ve havayolu bilgisi her sayfada açıkça yazılı.</p></div>
-<div class="grid">{"".join(card(p, True) for p in built)}</div>
+<div class="head"><h2>İki model, yakında</h2><p>Ölçüler, en fazla köpek ağırlığı ve havayolu bilgisi her sayfada açıkça yazılı.</p></div>
+<div class="grid two">{"".join(card(p, True) for p in built)}</div>
 </div></section>
 <section class="band"><div class="wrap split">
 <figure>{img(peek, "Lyra'nın açık üst filesinden başını çıkaran bir Malta terrier", "(max-width:900px) 100vw, 50vw")}</figure>
-<div class="txt"><span class="kicker">İki açılış</span><h2>Yandan da, üstten de.</h2>
+<div class="txt"><h2>Yandan da, üstten de.</h2>
 <ul class="feats"><li><b>Yan kapı</b><span>Üç kenardan açılır, yere iner; dostun kendi yürüyerek girer.</span></li>
 <li><b>Üstte oval file</b><span>Fermuarla açılır; dostunu üstten alırsın ya da başını çıkarıp dünyayı izler.</span></li>
 <li><b>Emniyet kordonu ve kilitli fermuar</b><span>İçteki kordon göğüs tasmasına takılır; fermuar çekecekleri deri tırnağa kilitlenir.</span></li>
 <li><b>Sarkmayan taban, yıkanır yastık</b><span>Çıkarılabilir taban levhası, hafızalı köpüklü peluş yastık.</span></li></ul></div>
 </div></section>
 <section><div class="wrap">
-<div class="head"><h2>Yakından.</h2><p>İki modelde de: aşağı inen file yan kapı, üstten açılan oval file, içte kış yuvası.</p></div>
-<div class="grid">{"".join(f'<figure class="card"><div class="im">{img(photo("lyra", s), a, "(max-width:900px) 50vw, 25vw")}</div><figcaption><b>{e(tt)}</b><br>{e(d)}</figcaption></figure>' for s, tt, d, a in CLIMATE if photo("lyra", s))}</div>
+<div class="head"><h2>Yakından</h2><p>İki modelde de: aşağı inen file yan kapı, üstten açılan oval file, içte kış yuvası.</p></div>
+<div class="trio">{"".join(f'<figure>{img(photo("lyra", s), a, "(max-width:800px) 100vw, 33vw")}<figcaption><b>{e(tt)}</b><span>{e(d)}</span></figcaption></figure>' for s, tt, d, a in CLIMATE if photo("lyra", s))}</div>
 </div></section>
 """
     b += footer()
