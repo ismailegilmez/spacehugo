@@ -4,10 +4,13 @@ Statik site. Sunucu, veritabanı, çerez ya da dış servis yok; `docs/` klasör
 
 ## Güncelleme
 
-1. `src/config.json` → bağlantılar ve şirket bilgileri (Trendyol ürün linkleri, Instagram, e-posta, şirket unvanı/adresi).
-2. `src/products.py` → ürün metinleri, renkler, ölçüler, fotoğraf listesi.
-3. Fotoğraflar `~/dev/spacehugo/photos/<ürün>/<çekim>.png` adıyla durur; build onları küçültüp `docs/img`'ye koyar.
-4. `cd src && python3 build.py` → `docs/` yeniden üretilir. Boş kalan zorunlu alanlar `WARN` satırı olarak yazılır.
+Spacehugo artık yalnızca pets markası (27 Aralık 2026). Sitede tek ürün var: The Hugo Carrier, dokuz renk.
+
+1. `src/config.json` → Instagram, Facebook, e-posta.
+2. `src/products.py` → ürün, renkler, yapı ve ayrıntı fotoğrafları. Ana sayfa metni `src/build.py` içinde.
+3. Fotoğraflar `~/dev/spacehugo/photos/carrier-v3/<dosya>.png` (hediyeler `gifts/` altında); build onları küçültür, beyaz stüdyo zeminini sayfanın fildişi rengiyle çarpar ve `docs/img/carrier`'a koyar.
+4. `cd src && python3 build.py` → `docs/` yeniden üretilir. KVKK metni `docs/kvkk.html` içindeki `<article>`'da elle tutulur; build metni korur, sayfanın çerçevesini yeniler.
+5. Eski bebek çantası adresleri (`urun-*.html`, `pets.html`) ana sayfaya yönlenir.
 
 Stil: `src/site.css` (renkler ve yazı tipleri marka kitabındaki tokenlarla aynı). Yazı tipleri (Cormorant Garamond, Jost; SIL Open Font License) `docs/fonts` içinde, siteyle birlikte sunulur.
 
