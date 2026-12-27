@@ -7,7 +7,7 @@ CARRIER = dict(
     price="14.900 TL",
     size="50 × 30 × 30 cm",
     meta="The Hugo Carrier: altı yüzü sert, kenarları kesintisiz köpek taşıma çantası. Üstten açılan file, aşağı inen tek kapı, "
-         "gizli AirTag gözü; kutuda yatak, tasma ve AirTag tutucu hediye. Mikrofiber vegan deri, dokuz renk.",
+         "gizli AirTag gözü, emniyet kemeri ilmekleri, numaralı plaka; yanında yatak, tasma, AirTag tutucu ve pasaport kılıfı hediye. Mikrofiber vegan deri, dokuz renk.",
 )
 
 # slug, Turkish name, surface, photo stem, swatch colour
