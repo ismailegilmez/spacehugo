@@ -4,7 +4,6 @@ Photos: ~/dev/spacehugo/photos/carrier-v3/<file>.png (corrected construction, 20
 CARRIER = dict(
     name="The Hugo Carrier",
     type="Köpek taşıma çantası",
-    price="14.900 TL",
     size="50 × 30 × 30 cm",
     meta="The Hugo Carrier: altı yüzü sert, kenarları kesintisiz köpek taşıma çantası. Üstten açılan file, aşağı inen tek kapı, "
          "gizli AirTag gözü, emniyet kemeri ilmekleri, numaralı plaka; yanında yatak, tasma, AirTag tutucu ve pasaport kılıfı hediye. Mikrofiber vegan deri, dokuz renk.",

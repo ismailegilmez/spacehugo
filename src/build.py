@@ -193,8 +193,7 @@ def home():
     specs = [("Dış ölçü", CARRIER["size"]), ("İç ölçü", "yaklaşık 48 × 28 × 28 cm"), ("Dış yüz", "Mikrofiber vegan deri ya da süet görünümlü mikrofiber"),
              ("İç", "Kapitone astar, emniyet kordonu ve karabina, fermuarlı iç cep, gizli AirTag gözü, numaralı metal plaka"),
              ("Açılış", "Sol yanda aşağı inen kapı, üstte rulo olan file")
-             , ("Dış", "Arkada iki fermuarlı cep, valiz bandı, emniyet kemeri ilmekleri; tabanda beş metal ayak"), ("Pakette", "Çanta, kapitone yatak, tasma, AirTag tutucu, pasaport ve aşı karnesi kılıfı, orijinallik kartı, toz torbası"),
-             ("Fiyat", CARRIER["price"])]
+             , ("Dış", "Arkada iki fermuarlı cep, valiz bandı, emniyet kemeri ilmekleri; tabanda beş metal ayak"), ("Pakette", "Çanta, kapitone yatak, tasma, AirTag tutucu, pasaport ve aşı karnesi kılıfı, orijinallik kartı, toz torbası")]
     spec_html = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in specs)
     ld = {"@context": "https://schema.org", "@type": "Product", "name": CARRIER["name"], "brand": {"@type": "Brand", "name": "Spacehugo"},
           "description": CARRIER["meta"], "image": f"{BASE}/{hero}.jpg", "color": ", ".join(c[1] for c in COLORS),
@@ -207,7 +206,7 @@ def home():
 <h1>The Hugo Carrier</h1>
 <p class="line">Dostun için sakin, sağlam ve kusursuz bir oda.</p>
 <p>Altı yüzü sert, kenarları kesintisiz. Üstten açılan file, aşağı inen tek kapı, içinde gizli bir AirTag gözü. Yanında dört hediyeyle.</p>
-<p class="price"><b>{CARRIER['price']}</b><span>Yakında</span></p>
+<p class="price"><span>Yakında</span></p>
 <div class="ctas">{ext(CFG['instagram'], "Çıkışı takip et", "btn")}<a class="link" href="#renkler">Dokuz rengi gör</a></div>
 </div>
 <figure class="hero-img">{img(hero, f"{CARRIER['name']}, zümrüt yeşili; sol yandaki kapı aşağı inmiş, içinde kapitone yatak", "(max-width:900px) 100vw, 58vw", lazy=False)}</figure>
