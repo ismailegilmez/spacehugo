@@ -191,7 +191,7 @@ def home():
     ]
     faq_html = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     specs = [("Dış ölçü", CARRIER["size"]), ("İç ölçü", "yaklaşık 48 × 28 × 28 cm"), ("Dış yüz", "Mikrofiber vegan deri ya da süet görünümlü mikrofiber"),
-             ("İç", "Kapitone astar, emniyet kordonu ve karabina, fermuarlı iç cep, gizli AirTag gözü, numaralı metal plaka"),
+             ("İç", "Kapitone astar, fermuarlı iç cep, gizli AirTag gözü, numaralı metal plaka"),
              ("Açılış", "Sol yanda aşağı inen kapı, üstte rulo olan file")
              , ("Dış", "Arkada iki fermuarlı cep, valiz bandı, emniyet kemeri ilmekleri; tabanda beş metal ayak"), ("Pakette", "Çanta, kapitone yatak, tasma, AirTag tutucu, pasaport ve aşı karnesi kılıfı, orijinallik kartı, toz torbası")]
     spec_html = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in specs)
@@ -225,7 +225,7 @@ def home():
 
 <section class="secret" aria-labelledby="gizli-h">
 <div class="wrap secret-in">
-<figure>{img(pocket, "Çantanın içi: kapitone astar, emniyet kordonu ve karabina", "(max-width:900px) 100vw, 50vw")}</figure>
+<figure>{img(pocket, "Çantanın içi: kapitone astar, fermuarlı gizli cep ve numaralı altın plaka", "(max-width:900px) 100vw, 50vw")}</figure>
 <div>
 <h2 id="gizli-h">İçinde gizli bir göz.</h2>
 <p>Arka astarın alt köşesinde, yatağın arkasında kalan fermuarlı küçük bir göz. İçine bir AirTag koy; çanta bir yerde kalırsa nerede olduğunu telefonundan görürsün.</p>
