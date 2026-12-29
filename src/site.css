@@ -178,3 +178,7 @@ footer{background:var(--paper);border-top:1px solid var(--rule);padding:64px 0 3
 .contact b{font:500 26px/1.1 var(--serif)}.contact span{color:var(--muted)}
 a.contact>*:hover b,.contact a:hover b{color:var(--emerald)}
 @media(max-width:600px){.hugo{grid-template-columns:1fr}}
+.lifes{padding:clamp(12px,2vw,24px) 0 clamp(48px,6vw,96px)}
+.lifes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px)}
+.lifes-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+@media (max-width:700px){.lifes-grid{grid-template-columns:1fr 1fr}}

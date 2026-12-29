@@ -163,6 +163,16 @@ def colour_picker():
 """
 
 
+LIFESTYLE = [
+    ("32_yasam_sehir_sivava", "Şehirde elinde The Hugo Carrier taşıyan kadın; içinde bir şivava"),
+    ("33_yasam_kafe_poodle", "Kafede, sandalyede duran çantadan bakan toy poodle"),
+    ("34_yasam_jet_pomeranian", "Özel jete yürürken omuz askısıyla taşınan çanta; içinde bir pomeranian"),
+    ("35_yasam_otel_yorkie", "Otel lobisinde kapısı açık çantadan çıkan yorkshire terrier"),
+    ("36_yasam_marina_poodle", "Marinada elde taşınan çanta; içinde bir toy poodle"),
+    ("37_yasam_kis_sivava", "Karlı alışveriş caddesinde çanta; içinde kazaklı bir şivava"),
+]
+
+
 def home():
     hero = photo(COLORS[0][3])
     shutil.copy(DIST / f"{hero}.jpg", DIST / "img/og.jpg")
@@ -176,6 +186,7 @@ def home():
     life = photo("20_zumrut_yesili_yasam_tarzi_kafe_otel", tint=False)
     car = photo("31_araba_emniyet_kemeri", tint=False)
     card = photo("29_orijinallik_karti")
+    lifes = "".join(f'<figure>{img(photo(st, tint=False), a, "(max-width:700px) 100vw, 33vw")}</figure>' for st, a in LIFESTYLE)
     faq = [
         ("Ne zaman satışa çıkacak?", "Yakında. Çıkış tarihini ve nereden alınacağını ilk Instagram'da duyuracağız."),
         ("Uçakta kabine alınır mı?", "Havayoluna göre değişir. Pegasus'un kabin sınırı 50 × 32 × 32 cm; The Hugo Carrier bu ölçüye uyar. "
@@ -276,6 +287,7 @@ def home():
 </section>
 
 <figure class="life">{img(life, "Bir otelin kafesinde mermer masada The Hugo Carrier, kapısı açık", "100vw")}<figcaption>Kafede, otelde, yolda.</figcaption></figure>
+<section class="lifes" aria-label="Hayatın içinde"><div class="wrap lifes-grid">{lifes}</div></section>
 
 <section class="facts" aria-labelledby="olcu-h">
 <div class="wrap facts-in">
