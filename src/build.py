@@ -189,9 +189,8 @@ def home():
     lifes = "".join(f'<figure>{img(photo(st, tint=False), a, "(max-width:700px) 100vw, 33vw")}</figure>' for st, a in LIFESTYLE)
     faq = [
         ("Ne zaman satışa çıkacak?", "Yakında. Çıkış tarihini ve nereden alınacağını ilk Instagram'da duyuracağız."),
-        ("Uçakta kabine alınır mı?", "Havayoluna göre değişir. Pegasus'un kabin sınırı 50 × 32 × 32 cm; The Hugo Carrier bu ölçüye uyar. "
-         "THY'nin sınırı 40 × 30 × 23 cm; bu çanta THY kabinine uygun değildir. Havayollarında köpek ve çanta birlikte en fazla 8 kg olabilir. "
-         "Uçuştan önce havayolunla teyit et."),
+        ("Uçakta kabine alınır mı?", "The Hugo Carrier 50 × 30 × 35 cm. Pegasus (50 × 32 × 32 cm) ve THY (40 × 30 × 23 cm) kabin sınırlarından büyüktür. "
+         "Kabinde uçmak için havayolunun ölçüsüne uyan bir çanta gerekir. Uçuştan önce havayolunla teyit et."),
         ("Hangi büyüklükte köpek için?", "Küçük ırklar için. Azami köpek ağırlığını ilk üretimdeki yük testinden sonra burada yazacağız."),
         ("Gerçek deri var mı?", "Hayır. Dış yüz mikrofiber vegan deri ya da süet görünümlü mikrofiber; Spacehugo gerçek deri kullanmaz."),
         ("Hediyeler her çantada var mı?", "Evet. Her çantayla kapitone yatak, iki renkli tasma (dışı çantanın, içi astarın renginde), AirTag tutucu ve pasaport ile aşı karnesi kılıfı gelir. Tasmanın boyunu siparişte seçersin."),
@@ -201,7 +200,7 @@ def home():
         ("Nasıl temizlenir?", "Dış yüzü nemli, yumuşak bir bezle sil. Süet görünümlü renklerde yumuşak bir süet fırçası kullan. Yatak çantadan çıkar."),
     ]
     faq_html = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
-    specs = [("Dış ölçü", CARRIER["size"]), ("İç ölçü", "yaklaşık 48 × 28 × 28 cm"), ("Dış yüz", "Mikrofiber vegan deri ya da süet görünümlü mikrofiber"),
+    specs = [("Dış ölçü", CARRIER["size"]), ("İç ölçü", "yaklaşık 48 × 28 × 33 cm"), ("Dış yüz", "Mikrofiber vegan deri ya da süet görünümlü mikrofiber"),
              ("İç", "Kapitone astar, fermuarlı iç cep, gizli AirTag gözü, numaralı metal plaka"),
              ("Açılış", "Sol yanda aşağı inen kapı, üstte rulo olan file")
              , ("Dış", "Arkada iki fermuarlı cep, valiz bandı, emniyet kemeri ilmekleri; tabanda beş metal ayak"), ("Pakette", "Çanta, kapitone yatak, tasma, AirTag tutucu, pasaport ve aşı karnesi kılıfı, orijinallik kartı, toz torbası")]
