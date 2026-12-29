@@ -189,8 +189,6 @@ def home():
     lifes = "".join(f'<figure>{img(photo(st, tint=False), a, "(max-width:700px) 100vw, 33vw")}</figure>' for st, a in LIFESTYLE)
     faq = [
         ("Ne zaman satışa çıkacak?", "Yakında. Çıkış tarihini ve nereden alınacağını ilk Instagram'da duyuracağız."),
-        ("Uçakta kabine alınır mı?", "The Hugo Carrier 50 × 30 × 35 cm. Pegasus (50 × 32 × 32 cm) ve THY (40 × 30 × 23 cm) kabin sınırlarından büyüktür. "
-         "Kabinde uçmak için havayolunun ölçüsüne uyan bir çanta gerekir. Uçuştan önce havayolunla teyit et."),
         ("Hangi büyüklükte köpek için?", "Küçük ırklar için. Azami köpek ağırlığını ilk üretimdeki yük testinden sonra burada yazacağız."),
         ("Gerçek deri var mı?", "Hayır. Dış yüz mikrofiber vegan deri ya da süet görünümlü mikrofiber; Spacehugo gerçek deri kullanmaz."),
         ("Hediyeler her çantada var mı?", "Evet. Her çantayla kapitone yatak, iki renkli tasma (dışı çantanın, içi astarın renginde), AirTag tutucu ve pasaport ile aşı karnesi kılıfı gelir. Tasmanın boyunu siparişte seçersin."),
