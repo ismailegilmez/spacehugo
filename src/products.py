@@ -1,5 +1,5 @@
-"""Spacehugo Pets: the single product and its colours.
-Photos: ~/dev/spacehugo/photos/carrier-v3/<file>.png (corrected construction, 2026-12-27)."""
+"""Spacehugo's four bags: The Hugo Carrier with its colours, then the other three (BAGS).
+Carrier photos: ~/dev/spacehugo/photos/carrier-v3/<file>.png (corrected construction, 2026-12-27)."""
 
 CARRIER = dict(
     name="The Hugo Carrier",
@@ -36,4 +36,68 @@ DETAILS = [
     ("19_zumrut_yesili_makro_valiz_bandi_cepler", "Valiz bandı", "Bavulunun sapına geçer, ellerin serbest kalır."),
     ("11_zumrut_yesili_alt_taban_5_ayak", "Beş metal ayak", "Taban yere değmez; kafede, otelde temiz kalır."),
     ("12_zumrut_yesili_omuz_askisi_takili", "Omuz askısı", "Ayarlanabilir, çıkarılabilir; elde ya da omuzda."),
+]
+
+LUX_FACE = "Mat mikrofiber vegan deri, ton sür ton biye"
+METAL = "Fırçalanmış açık altın fermuar ve donanım"
+PACK = [("c1-front", "önden"), ("c1-back", "arkadan"), ("c1-left", "yandan")]
+
+
+def pack(name):
+    return [(s, f"{name}, {a} görünüm") for s, a in PACK]
+
+
+# The three bags besides the carrier. `folder` is under ~/dev/spacehugo/photos; facts come from KATI-KURALLAR-3-CANTA.md.
+BAGS = [
+    dict(
+        id="orbit-lux", folder="orbit-lux", nav="Yemek", name="Orbit Lux", type="Termal yemek çantası",
+        meta="Orbit Lux: krem mat vegan deri termal yemek çantası. Gümüş yansıtıcı termal astar, kapaklı ön cep, çıkarılabilir omuz askısı. 29 × 21 × 14 cm.",
+        lead="Krem rengi mat vegan deri, açık altın ayrıntılar, içinde termal astar. Öğününü yanında şıkça taşı.",
+        features=["Gümüş yansıtıcı termal astar", "Yan yüzlere kadar inen çift başlı fermuar; kapak arkaya açılır",
+                  "Önde kapaklı cep", "İki rulo sap ve çıkarılabilir omuz askısı"],
+        specs=[("Ölçü", "29 × 21 × 14 cm (en × boy × derinlik)"), ("Dış yüz", LUX_FACE), ("İç", "Gümüş yansıtıcı termal astar"),
+               ("Donanım", METAL), ("Renk", "Krem")],
+        gallery=pack("Orbit Lux") + [
+            ("c3-kitchen", "Mutfak tezgâhında Orbit Lux"), ("c2-packed", "Orbit Lux açık; içinde termos, iki kap ve kaşık"),
+            ("c2-thermal", "Fermuar açılırken görünen gümüş termal astar"), ("c2-clip", "Açık altın kanca ve askı, yakından"),
+            ("c3-pram", "Bebek arabasının sapına asılı Orbit Lux"), ("c4-picnic", "Piknikte açılan Orbit Lux"),
+            ("c4-office", "Masada Orbit Lux'tan yemek kabı çıkaran bir anne"), ("c4-walk", "Sokakta elinde Orbit Lux taşıyan bir anne")],
+        compare=("c5-full", "c5-empty"),
+        inside="Kaydırıp bak. Gümüş astar, kapağın içinde file cep, yanda kaşık yeri.",
+    ),
+    dict(
+        id="ilac", folder="ilac", nav="İlaç", name="Ev İlaç Çantası", type="Ev için ilaç çantası",
+        meta="Spacehugo ev ilaç çantası: adaçayı yeşili mat vegan deri, sekiz dik gözlü çıkarılabilir bölme, fermuarlı file cepler, termal astar. 29 × 21 × 14 cm.",
+        lead="Evin ilaçları tek yerde, ayakta ve düzenli. Adaçayı yeşili, sakin; dolapta da tezgâhta da yerini bilir.",
+        features=["Çıkarılabilir süngerli bölme: 2 sıra × 4 dik göz", "Şurup şişesi için lastik ilmek",
+                  "Kapakta iki fermuarlı şeffaf file cep ve ince buz aküsü yeri", "Gümüş yansıtıcı termal astar",
+                  "Önde kapaklı cep, iki sap ve çıkarılabilir omuz askısı"],
+        specs=[("Ölçü", "29 × 21 × 14 cm (en × boy × derinlik)"), ("Dış yüz", LUX_FACE),
+               ("İç", "Gümüş termal astar, krem süngerli çıkarılabilir bölme"), ("Donanım", METAL), ("Renk", "Adaçayı yeşili")],
+        gallery=None, pattern="[0-9]*_ilac_*.png",     # every numbered shot in the folder
+        alts={k: f"Ev İlaç Çantası, {v}" for k, v in {
+            "on": "önden görünüm", "ic": "açık; şişeler ve kutular dik gözlerde", "mutfak": "mutfak tezgâhında, açık",
+            "arka": "arkadan görünüm", "sol": "soldan görünüm", "sag": "sağdan görünüm", "klips": "askı kancası yakından",
+            "termal": "kapak açılırken, gümüş termal astar", "raf": "komodinin üzerinde", "ofis": "masanın üzerinde", "seyahat": "yolculukta",
+            "yuruyus": "yürüyüşte", "bos": "içi boş, bölmeleri görünüyor", "dolu": "içi dolu"}.items()},
+        compare=("14_ilac_dolu", "13_ilac_bos"),
+        inside="Kaydırıp bak. Her şişe ve kutu kendi gözünde; blister ve termometre kapakta.",
+    ),
+    dict(
+        id="luna-lux", folder="luna-lux", nav="Anne bebek", name="Luna Lux", type="Anne bebek sırt çantası",
+        meta="Luna Lux: kum rengi mat vegan deri anne bebek sırt çantası. Öne açılan kapak, iki termal biberon gözü, alt açma pedi ve puset askıları. 40 × 30 × 17 cm.",
+        lead="Kum rengi mat vegan deri bir sırt çantası. Kapağı öne açılır; aradığın her şey gözünün önünde.",
+        features=["Öne açılan kapak, açık renk imza astar", "Önde fermuarlı cep: iki termal biberon gözü ve telefon gözü",
+                  "İki açık yan cep, gizli powerbank cebi", "Süngerli sırt, valiz geçişi, çıkarılabilir askılar",
+                  "Alt açma pedi, kirli çantası ve puset askıları"],
+        specs=[("Ölçü", "40 × 30 × 17 cm (boy × en × derinlik)"), ("Dış yüz", LUX_FACE), ("İç", "Açık renk imza astar"),
+               ("Donanım", METAL), ("Renk", "Kum")],
+        gallery=pack("Luna Lux") + [
+            ("c3-nursery", "Bebek odasında meşe bankın üzerinde Luna Lux"), ("c2-interior", "Kapağı öne açılmış Luna Lux'un düzenli içi"),
+            ("c2-bottle", "Ön cepteki iki termal biberon gözü"), ("c2-set", "Luna Lux ve seti: alt açma pedi, puset askıları, küçük çanta, torba"),
+            ("c3-hallway", "Antrede traverten konsolun üzerinde Luna Lux"), ("c4-street", "Sırtında Luna Lux ile bebeğini taşıyan bir anne"),
+            ("c4-changing", "Alt açma pedinde bebeğinin bezini değiştiren bir anne"), ("c4-pram", "Puset askılarıyla bebek arabasına asılı Luna Lux")],
+        compare=("c5-full", "c5-empty"),
+        inside="Kaydırıp bak. Biberon, bez, mendil, emzik, anahtar: her birinin kendi gözü var.",
+    ),
 ]

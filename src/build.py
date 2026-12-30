@@ -1,20 +1,23 @@
-"""Builds the Spacehugo Pets website into ../docs.
+"""Builds the Spacehugo website into ../docs.
 
-One product (The Hugo Carrier) in nine colours. Edit products.py for copy and colours,
+Four bags: a home page, one page per bag. The Hugo Carrier has its own long page; the other three share
+one product layout. Edit products.py for copy and colours,
 config.json for links, site.css for the look, then run:  python3 build.py
-Photos are read from ~/dev/spacehugo/photos/carrier-v3/<stem>.png and resized into docs/img/carrier.
+Carrier photos are read from ~/dev/spacehugo/photos/carrier-v3 (and -v4) and resized into docs/img/carrier;
+the other bags read ~/dev/spacehugo/photos/<folder>/*.png into docs/img/<folder>.
 The KVKK text is hand-kept inside docs/kvkk.html's <article>; the build keeps that text and renews the page around it.
 """
 import json, html, shutil
 from datetime import date
 from pathlib import Path
 from PIL import Image, ImageChops
-from products import CARRIER, COLORS, BUILD, DETAILS
+from products import CARRIER, COLORS, BUILD, DETAILS, BAGS
 
 SRC = Path(__file__).parent
 DIST = SRC.parent / "docs"
-PHOTOS = Path.home() / "dev/spacehugo/photos/carrier-v3"
-PHOTOS_V4 = Path.home() / "dev/spacehugo/photos/carrier-v4"   # text-only logo, belt loops, plate (2026-12-27); wins over v3
+PHOTO_ROOT = Path.home() / "dev/spacehugo/photos"
+PHOTOS = PHOTO_ROOT / "carrier-v3"
+PHOTOS_V4 = PHOTO_ROOT / "carrier-v4"   # text-only logo, belt loops, plate (2026-12-27); wins over v3
 CFG = json.loads((SRC / "config.json").read_text())
 BASE = CFG["base_url"].rstrip("/")
 e = html.escape
@@ -33,9 +36,14 @@ def photo(stem, sub="", tint=True):
         src = PHOTOS / sub / f"{stem}.png"
     if not src.exists():
         return None
-    out = DIST / "img/carrier"
-    out.mkdir(parents=True, exist_ok=True)
     name = stem.split("_", 1)[0] if stem[:2].isdigit() else stem
+    return resize(src, "carrier", name, tint)
+
+
+def resize(src, folder, name, tint=False):
+    """Writes the large and small JPEG of one photo into docs/img/<folder>."""
+    out = DIST / "img" / folder
+    out.mkdir(parents=True, exist_ok=True)
     for w, suffix in ((1400, ""), (720, "-s")):
         dst = out / f"{name}{suffix}.jpg"
         if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
@@ -45,7 +53,36 @@ def photo(stem, sub="", tint=True):
             if tint:
                 im = ImageChops.multiply(im, Image.new("RGB", im.size, IVORY))
             im.save(dst, quality=84, optimize=True, progressive=True)
-    return f"img/carrier/{name}"
+    return f"img/{folder}/{name}"
+
+
+def carrier_card():
+    """The carrier's studio shot as a 4:5 card: its grey-white ground is lifted to the page ivory and the bag
+    is centred, so it sits beside the three portrait photos."""
+    src = PHOTOS_V4 / f"{COLORS[0][3]}.png"
+    im = Image.open(src).convert("RGB").point(lambda v: min(255, round(v * 255 / 243)))
+    box = ImageChops.difference(im, Image.new("RGB", im.size, "white")).convert("L").point(lambda v: 255 if v > 24 else 0).getbbox()
+    bag = im.crop(box)
+    w = round(bag.width / .9)
+    canvas = Image.new("RGB", (w, round(w * 5 / 4)), "white")
+    canvas.paste(bag, ((w - bag.width) // 2, (canvas.height - bag.height) // 2))
+    canvas = ImageChops.multiply(canvas, Image.new("RGB", canvas.size, IVORY)).resize((900, 1125), Image.LANCZOS)
+    out = DIST / "img/carrier"
+    canvas.save(out / "card.jpg", quality=84, optimize=True, progressive=True)
+    canvas.resize((720, 900), Image.LANCZOS).save(out / "card-s.jpg", quality=84, optimize=True, progressive=True)
+    return "img/carrier/card"
+
+
+def bag_shot(bag, stem):
+    """A photo of one of the other three bags, or None while it has not been shot (or is still being written)."""
+    src = PHOTO_ROOT / bag["folder"] / f"{stem}.png"
+    if not src.exists():
+        return None
+    try:
+        return resize(src, bag["folder"], stem)
+    except (OSError, SyntaxError):
+        print(f"WARN {src.name} could not be read, skipped")
+        return None
 
 
 def img(path, alt, sizes="100vw", lazy=True, cls=""):
@@ -69,6 +106,11 @@ def ext(url, label, cls="", arrow=True):
 
 
 # ---------- shared parts ----------
+SEARCH = ("Spacehugo web sitesi: dört çanta (termal yemek çantası, ev için ilaç çantası, anne bebek çantası ve "
+          "The Hugo Carrier köpek taşıma çantası), her biri için fotoğraflar, özellikler ve ölçüler. "
+          "Fildişi zemin, zümrüt yeşili ve ince altın çizgilerle sakin bir marka sayfası.")
+
+
 def head(title, desc, path):
     canon = BASE + "/" + ("" if path == "index.html" else path)
     return f"""<!DOCTYPE html>
@@ -77,7 +119,7 @@ def head(title, desc, path):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
-<meta name="claude:search" content="Spacehugo Pets web sitesi: tek ürün, The Hugo Carrier köpek taşıma çantası; dokuz renk, yapı, gizli AirTag gözü, kutudaki üç hediye, ölçüler ve sorular. Fildişi zemin, zümrüt yeşili ve ince altın çizgilerle sakin lüks bir marka sayfası.">
+<meta name="claude:search" content="{e(SEARCH)}">
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(canon)}">
 <meta property="og:type" content="website">
@@ -100,12 +142,17 @@ def head(title, desc, path):
 """
 
 
-NAV = [("index.html#canta", "Çanta"), ("index.html#renkler", "Renkler"), ("index.html#hediyeler", "Hediyeler"), ("hikayemiz.html", "Hikâyemiz")]
+CARRIER_PAGE = "urun-hugo-carrier.html"
+BAG_LINKS = [(f"urun-{b['id']}.html", b["nav"]) for b in BAGS] + [(CARRIER_PAGE, "Köpek taşıma")]
+NAV = BAG_LINKS + [("hikayemiz.html", "Hikâyemiz")]
+CARRIER_NAV = [("index.html", "Tüm çantalar"), (f"{CARRIER_PAGE}#canta", "Çanta"), (f"{CARRIER_PAGE}#renkler", "Renkler"),
+               (f"{CARRIER_PAGE}#hediyeler", "Hediyeler"), ("hikayemiz.html", "Hikâyemiz")]
 
 
-def header(cur=""):
-    nav = "".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for h, t in NAV)
-    panel = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV + [("index.html#sss", "Sorular"), ("iletisim.html", "İletişim")])
+def header(cur="", links=NAV, more=()):
+    nav = "".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for h, t in links)
+    panel = "".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>'
+                    for h, t in links + list(more) + [("iletisim.html", "İletişim")])
     return f"""<header class="top"><div class="bar">
 <details class="menu"><summary aria-label="Menü"><span></span></summary><nav class="panel" aria-label="Mobil menü">{panel}</nav></details>
 <nav class="main-nav" aria-label="Ana menü">{nav}</nav>
@@ -121,9 +168,9 @@ def footer():
 <footer><div class="wrap">
 <div class="foot">
 <div class="about"><img src="img/spacehugo-wordmark-charcoal.svg" alt="spacehugo" width="150" height="25">
-<p>Dostlarıyla her yere birlikte gidenler için, az ve iyi yapılmış şeyler.</p></div>
-<div><h2>Spacehugo</h2><ul><li><a href="index.html#canta">The Hugo Carrier</a></li><li><a href="index.html#renkler">Renkler</a></li><li><a href="index.html#hediyeler">Hediyeler</a></li><li><a href="hikayemiz.html">Hikâyemiz</a></li></ul></div>
-<div><h2>Yardım</h2><ul><li><a href="index.html#sss">Sorular</a></li><li><a href="iletisim.html">İletişim</a></li><li><a href="kvkk.html">KVKK aydınlatma metni</a></li><li><a href="cerez.html">Çerez politikası</a></li></ul></div>
+<p>Her güne eşlik eden, az ve iyi yapılmış çantalar.</p></div>
+<div><h2>Çantalar</h2><ul>{"".join(f'<li><a href="urun-{b["id"]}.html">{e(b["name"])}</a></li>' for b in BAGS)}<li><a href="{CARRIER_PAGE}">The Hugo Carrier</a></li></ul></div>
+<div><h2>Spacehugo</h2><ul><li><a href="hikayemiz.html">Hikâyemiz</a></li><li><a href="iletisim.html">İletişim</a></li><li><a href="kvkk.html">KVKK aydınlatma metni</a></li><li><a href="cerez.html">Çerez politikası</a></li></ul></div>
 <div><h2>Takip et</h2><ul><li>{ext(CFG['instagram'], "Instagram")}</li><li>{ext(CFG['facebook'], "Facebook")}</li></ul></div>
 </div>
 <div class="legal"><span>© {YEAR} Spacehugo</span><span>AirTag, Apple Inc.'in tescilli markasıdır. Spacehugo'nun Apple ile bir bağlantısı yoktur; AirTag çantayla birlikte verilmez.</span></div>
@@ -137,7 +184,7 @@ def write(name, body):
     (DIST / name).write_text(body)
 
 
-# ---------- home ----------
+# ---------- The Hugo Carrier ----------
 def colour_picker():
     inputs, figs, labels, css = [], [], [], []
     for i, (slug, name, surf, stem, hexc) in enumerate(COLORS):
@@ -173,7 +220,7 @@ LIFESTYLE = [
 ]
 
 
-def home():
+def carrier():
     hero = photo(COLORS[0][3])
     shutil.copy(DIST / f"{hero}.jpg", DIST / "img/og.jpg")
     builds = "".join(f'<figure class="b{i}">{img(photo(s), t, "(max-width:900px) 100vw, 40vw")}<figcaption><h3>{e(t)}</h3><p>{e(d)}</p></figcaption></figure>'
@@ -207,8 +254,8 @@ def home():
           "description": CARRIER["meta"], "image": f"{BASE}/{hero}.jpg", "color": ", ".join(c[1] for c in COLORS),
           "material": "Mikrofiber vegan deri"}
 
-    b = head("The Hugo Carrier · Spacehugo", CARRIER["meta"], "index.html")
-    b += header()
+    b = head("The Hugo Carrier · Spacehugo", CARRIER["meta"], CARRIER_PAGE)
+    b += header(links=CARRIER_NAV, more=[(f"{CARRIER_PAGE}#sss", "Sorular")])
     b += f"""<section class="hero">
 <div class="hero-copy">
 <h1>The Hugo Carrier</h1>
@@ -220,7 +267,7 @@ def home():
 <figure class="hero-img">{img(hero, f"{CARRIER['name']}, zümrüt yeşili; sol yandaki kapı aşağı inmiş, içinde kapitone yatak", "(max-width:900px) 100vw, 58vw", lazy=False)}</figure>
 </section>
 
-<section class="say"><p>Önce tek bir çanta. Ölçüsü, malzemesi ve her fermuarının yeri tek tek düşünüldü.</p></section>
+<section class="say"><p>Ölçüsü, malzemesi ve her fermuarının yeri tek tek düşünüldü.</p></section>
 
 {colour_picker()}
 
@@ -301,6 +348,102 @@ def home():
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 """
     b += footer()
+    write(CARRIER_PAGE, b)
+
+
+# ---------- the other three bags ----------
+def bag_images(bag):
+    """(web path, alt) for every gallery photo that exists."""
+    shots = bag["gallery"]
+    if shots is None:     # photos still arriving: take every numbered shot in the folder
+        stems = sorted(p.stem for p in (PHOTO_ROOT / bag["folder"]).glob(bag["pattern"]))
+        shots = [(s, bag["alts"].get(s.rsplit("_", 1)[-1], f"{bag['name']}, {s.rsplit('_', 1)[-1]}")) for s in stems]
+    return [(path, alt) for stem, alt in shots if (path := bag_shot(bag, stem))]
+
+
+def compare(bag):
+    """Full/empty slider: the same open bag, shown only when both shots exist."""
+    if not bag.get("compare"):
+        return ""
+    full, empty = (bag_shot(bag, s) for s in bag["compare"])
+    if not (full and empty):
+        return ""
+    name, sz = bag["name"], "(max-width:900px) 92vw, 46vw"
+    return f"""<section class="inside" aria-labelledby="ic-h"><div class="wrap road-in flip">
+<div class="ba" style="--pos:50%">{img(empty, name + ", içi boş", sz)}<div class="ba-top">{img(full, name + ", içi dolu", sz)}</div>
+<span class="ba-tag l" aria-hidden="true">Dolu</span><span class="ba-tag r" aria-hidden="true">Boş</span><span class="ba-line" aria-hidden="true"></span>
+<input type="range" min="0" max="100" value="50" aria-label="{e(name)}: dolu ve boş hâlini karşılaştır" oninput="this.parentNode.style.setProperty('--pos',this.value+'%')"></div>
+<div><h2 id="ic-h">Dolu da düzenli, boş da.</h2><p>{e(bag['inside'])}</p></div>
+</div></section>
+"""
+
+
+def card(href, name, kind, path, alt, lazy=True):
+    return f"""<li><a class="card" href="{href}">{img(path, alt, "(max-width:1000px) 50vw, 25vw", lazy=lazy)}
+<h3>{e(name)}</h3><p>{e(kind)}</p><span class="soon">Yakında</span></a></li>"""
+
+
+def cards(skip="", lazy=True):
+    out = [card(f"urun-{b['id']}.html", b["name"], b["type"], *bag_images(b)[0], lazy) for b in BAGS if b["id"] != skip]
+    if skip != "hugo-carrier":
+        out.append(card(CARRIER_PAGE, CARRIER["name"], CARRIER["type"], carrier_card(),
+                        f"{CARRIER['name']}, zümrüt yeşili; kapısı açık", lazy))
+    return f'<ul class="cards n{len(out)}">{"".join(out)}</ul>'
+
+
+def product(bag):
+    shots = bag_images(bag)
+    page = f"urun-{bag['id']}.html"
+    odd = " odd" if len(shots) % 2 else ""     # an odd count: the first photo takes the whole row
+    gal = "".join(f'<figure>{img(p, a, "(max-width:900px) 86vw, 58vw" if i == 0 else "(max-width:900px) 86vw, 29vw", lazy=i > 0)}</figure>'
+                  for i, (p, a) in enumerate(shots))
+    feats = "".join(f"<li>{e(f)}</li>" for f in bag["features"])
+    specs = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in bag["specs"])
+    ld = {"@context": "https://schema.org", "@type": "Product", "name": bag["name"], "brand": {"@type": "Brand", "name": "Spacehugo"},
+          "description": bag["meta"], "image": f"{BASE}/{shots[0][0]}.jpg", "material": "Mikrofiber vegan deri"}
+    b = head(f"{bag['name']} · Spacehugo", bag["meta"], page)
+    b += header(page)
+    b += f"""<div class="pdp">
+<div class="gal{odd}" role="group" tabindex="0" aria-label="{e(bag['name'])} fotoğrafları">{gal}</div>
+<div class="info">
+<h1>{e(bag['name'])}</h1>
+<p class="kind">{e(bag['type'])}</p>
+<p class="lead">{e(bag['lead'])}</p>
+<p class="price"><span>Yakında</span></p>
+<div class="ctas">{ext(CFG['instagram'], "Çıkışı takip et", "btn")}</div>
+<ul class="feats">{feats}</ul>
+<h2>Ölçüler</h2>
+<dl class="specs">{specs}</dl>
+</div>
+</div>
+{compare(bag)}<section class="others" aria-labelledby="diger-h"><div class="wrap"><h2 id="diger-h">Diğer çantalar</h2>{cards(skip=bag['id'])}</div></section>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+"""
+    b += footer()
+    write(page, b)
+
+
+# ---------- home ----------
+def home():
+    ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Spacehugo", "url": BASE,
+          "logo": f"{BASE}/img/spacehugo-wordmark-charcoal.svg", "sameAs": [CFG["instagram"], CFG["facebook"]]}
+    b = head("Spacehugo · Yemek, ilaç, anne bebek ve köpek taşıma çantaları",
+             "Spacehugo'nun dört çantası: termal yemek çantası Orbit Lux, ev için ilaç çantası, anne bebek çantası Luna Lux "
+             "ve köpek taşıma çantası The Hugo Carrier. Yakında.", "index.html")
+    b += header()
+    b += f"""<section class="shelf" aria-labelledby="ana-h"><div class="wrap">
+<h1 id="ana-h">Dört çanta, aynı özen.</h1>
+<p class="line">Sofran, evin, bebeğin ve dostun için.</p>
+{cards(lazy=False)}
+</div></section>
+<section class="close">
+<img src="img/hugo-seal.svg" alt="Hugo, Spacehugo'nun mührü" width="96" height="96">
+<p>Hepsi yakında.</p>
+{ext(CFG['instagram'], "Instagram'da takip et", "btn")}
+</section>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+"""
+    b += footer()
     write("index.html", b)
 
 
@@ -311,19 +454,19 @@ def text_page(name, title, desc, inner):
 
 def pages():
     story = photo("17_zumrut_yesili_makro_ust_donanim", tint=False)
-    text_page("hikayemiz.html", "Hikâyemiz", "Spacehugo, dostlarıyla her yere birlikte gidenler için köpek taşıma çantası yapar.", f"""
-<h1>Dostun yanında, her yerde.</h1>
-<p class="lead">Spacehugo, dostlarıyla her yere birlikte gidenler için kuruldu.</p>
+    text_page("hikayemiz.html", "Hikâyemiz", "Spacehugo yemek, ilaç, anne bebek ve köpek taşıma çantaları yapar.", f"""
+<h1>Sevdiklerin için, düşünülmüş çantalar.</h1>
+<p class="lead">Spacehugo, günün içinde yanında taşıdıklarına özen gösterenler için.</p>
 <figure>{img(story, "The Hugo Carrier'ın üst yüzü: rulo olmuş file ve altın tonlu donanım", "(max-width:760px) 100vw, 760px")}</figure>
-<p>Bir köpekle yolculuk; bir kafe masası, bir otel lobisi, bir uçak koltuğunun altı demek. Biz bu anlar için önce tek bir çanta yaptık ve her ayrıntısını tek tek düşündük: kenarları sert, fermuarları içeride, kapısı yere iniyor, içinde gizli bir göz var.</p>
-<p>Az şey yapıyoruz. Gerçek deri kullanmıyoruz. Her renk kendi adıyla, her ölçü açıkça yazılı.</p>
+<p>Yanına aldığın yemek, evdeki ilaçlar, bebeğinle geçen bir gün, dostunla çıkılan bir yol: her biri için ayrı bir çanta düşündük. Her şeyin yeri belli, dışı sakin.</p>
+<p>Az şey yapıyoruz. Gerçek deri kullanmıyoruz; her ölçü açıkça yazılı.</p>
 <div class="hugo"><img src="img/hugo-seal.svg" alt="Hugo, Spacehugo'nun kıvırcık tüylü mührü" width="140" height="140">
-<div><h2>Hugo</h2><p>Mührümüzdeki kıvırcık dost Hugo, her çantamızın küçük imzası; ilk çantamız da onun adını taşıyor.</p></div></div>
+<div><h2>Hugo</h2><p>Mührümüzdeki kıvırcık dost Hugo, her çantamızın küçük imzası; köpek taşıma çantamız onun adını taşıyor.</p></div></div>
 <p>Soruların ve önerilerin için <a href="iletisim.html">bize yaz</a>.</p>""")
 
     text_page("iletisim.html", "İletişim", "Spacehugo ile iletişim: Instagram, e-posta ve Facebook.", f"""
 <h1>Buradayız.</h1>
-<p class="lead">The Hugo Carrier ile ilgili her sorunu yanıtlamaktan mutluluk duyarız.</p>
+<p class="lead">Çantalarımızla ilgili her sorunu yanıtlamaktan mutluluk duyarız.</p>
 <div class="contact">
 <a href="{e(CFG['instagram'])}" target="_blank" rel="noopener"><b>Instagram</b><span>{e(CFG['instagram_handle'])} hesabına mesaj gönder.</span></a>
 <div><b>E-posta</b><span>{e(CFG['email'])}</span></div>
@@ -345,27 +488,31 @@ def pages():
           + '<article class="page center"><h1>Bu sayfa burada değil.</h1><p class="lead">Aradığın sayfa taşınmış ya da kaldırılmış olabilir.</p><a class="btn" href="index.html">Ana sayfaya dön</a></article>\n' + footer())
 
 
-OLD = ["pets.html", "urun-atlas.html", "urun-luna-lux.html", "urun-luna.html", "urun-lyra.html", "urun-nova.html",
-       "urun-orbit-lux.html", "urun-orbit.html", "urun-sirius.html", "urun-vega.html"]
+OLD = ["urun-atlas.html", "urun-luna.html", "urun-lyra.html", "urun-nova.html",
+       "urun-orbit.html", "urun-sirius.html", "urun-vega.html"]
 
 
 def statics():
-    """Old baby-bag addresses now forward to the home page; old images and video are removed."""
-    for name in OLD:
+    """Addresses of dropped models forward to the home page (pets.html to the carrier); their images are removed."""
+    for name, to in [(n, "index.html") for n in OLD] + [("pets.html", CARRIER_PAGE)]:
+        canon = BASE + "/" + ("" if to == "index.html" else to)
         write(name, f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-                    f'<meta http-equiv="refresh" content="0; url=index.html"><link rel="canonical" href="{BASE}/"><title>Spacehugo</title></head>'
-                    '<body><p><a href="index.html">Spacehugo ana sayfa</a></p></body></html>\n')
-    for d in ["atlas", "luna", "luna-lux", "lyra", "nova", "orbit", "orbit-lux", "sirius", "vega"]:
+                    f'<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{canon}"><title>Spacehugo</title></head>'
+                    f'<body><p><a href="{to}">Spacehugo</a></p></body></html>\n')
+    for d in ["atlas", "luna", "lyra", "nova", "orbit", "sirius", "vega"]:
         shutil.rmtree(DIST / "img" / d, ignore_errors=True)
     shutil.rmtree(DIST / "video", ignore_errors=True)
     shutil.copy(SRC / "site.css", DIST / "site.css")
-    urls = ["", "hikayemiz.html", "iletisim.html", "kvkk.html", "cerez.html"]
+    urls = [""] + [h for h, _ in BAG_LINKS] + ["hikayemiz.html", "iletisim.html", "kvkk.html", "cerez.html"]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{BASE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 
 
 if __name__ == "__main__":
+    carrier()
+    for bag in BAGS:
+        product(bag)
     home()
     pages()
     statics()

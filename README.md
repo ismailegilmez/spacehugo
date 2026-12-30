@@ -4,13 +4,13 @@ Statik site. Sunucu, veritabanı, çerez ya da dış servis yok; `docs/` klasör
 
 ## Güncelleme
 
-Spacehugo artık yalnızca pets markası (27 Aralık 2026). Sitede tek ürün var: The Hugo Carrier, dokuz renk.
+Dört çanta: ana sayfa (`index.html`) dördünü gösterir; her birinin kendi sayfası var (`urun-orbit-lux`, `urun-ilac`, `urun-luna-lux`, `urun-hugo-carrier`). Sitede fiyat yazmaz.
 
 1. `src/config.json` → Instagram, Facebook, e-posta.
-2. `src/products.py` → ürün, renkler, yapı ve ayrıntı fotoğrafları. Ana sayfa metni `src/build.py` içinde.
-3. Fotoğraflar `~/dev/spacehugo/photos/carrier-v3/<dosya>.png` (hediyeler `gifts/` altında); build onları küçültür, beyaz stüdyo zeminini sayfanın fildişi rengiyle çarpar ve `docs/img/carrier`'a koyar.
+2. `src/products.py` → ürün metinleri, ölçüler ve fotoğraf listeleri. The Hugo Carrier sayfasının metni `src/build.py` içinde.
+3. Fotoğraflar `~/dev/spacehugo/photos/` altında: `carrier-v3`/`carrier-v4`, `orbit-lux`, `luna-lux`, `ilac`. İlaç çantasında klasördeki bütün `NN_ilac_*.png` dosyaları galeriye girer; yeni fotoğraf gelince yeniden build yeter.
 4. `cd src && python3 build.py` → `docs/` yeniden üretilir. KVKK metni `docs/kvkk.html` içindeki `<article>`'da elle tutulur; build metni korur, sayfanın çerçevesini yeniler.
-5. Eski bebek çantası adresleri (`urun-*.html`, `pets.html`) ana sayfaya yönlenir.
+5. Kalkan modellerin adresleri ana sayfaya, `pets.html` The Hugo Carrier sayfasına yönlenir.
 
 Stil: `src/site.css` (renkler ve yazı tipleri marka kitabındaki tokenlarla aynı). Yazı tipleri (Cormorant Garamond, Jost; SIL Open Font License) `docs/fonts` içinde, siteyle birlikte sunulur.
 
