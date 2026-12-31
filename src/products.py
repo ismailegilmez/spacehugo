@@ -1,4 +1,4 @@
-"""Spacehugo's four bags: The Hugo Carrier with its colours, then the other three (BAGS).
+"""Spacehugo's five bags: The Hugo Carrier with its colours, then the other three (BAGS).
 Carrier photos: ~/dev/spacehugo/photos/carrier-v3/<file>.png (corrected construction, 2026-12-27)."""
 
 CARRIER = dict(
@@ -47,7 +47,7 @@ def pack(name):
     return [(s, f"{name}, {a} görünüm") for s, a in PACK]
 
 
-# The three bags besides the carrier. `folder` is under ~/dev/spacehugo/photos; facts come from KATI-KURALLAR-3-CANTA.md.
+# The bags besides the carrier. `folder` is under ~/dev/spacehugo/photos; facts come from KATI-KURALLAR-3-CANTA.md.
 BAGS = [
     dict(
         id="orbit-lux", folder="orbit-lux", nav="Yemek", name="Orbit Lux", type="Termal yemek çantası",
@@ -82,6 +82,25 @@ BAGS = [
             "yuruyus": "yürüyüşte", "bos": "içi boş, bölmeleri görünüyor", "dolu": "içi dolu"}.items()},
         compare=("14_ilac_dolu", "13_ilac_bos"),
         inside="Kaydırıp bak. Her şişe ve kutu kendi gözünde; blister ve termometre kapakta.",
+    ),
+    dict(
+        id="makyaj", folder="makyaj", nav="Makyaj", name="Seyahat Makyaj Çantası", type="Su geçirmez makyaj ve bakım çantası",
+        meta="Spacehugo seyahat makyaj çantası: pudra rengi su geçirmez kumaş, silinebilir su geçirmez astar, kitap gibi açılan çift başlı fermuar, sert taban, file cepler ve çıkarılabilir şeffaf kese. 26 × 20 × 10 cm.",
+        lead="Makyajın ve bakım ürünlerin tek yerde, ayakta ve kuru. Valizde de banyoda da biçimini korur.",
+        features=["Su geçirmez kumaş, silinebilir su geçirmez astar", "Çift başlı fermuar; çanta kitap gibi tamamen açılır",
+                  "Kapakta iki fermuarlı şeffaf file cep", "Arka duvarda fırça, tüp ve şişe için altı lastik ilmek",
+                  "Sert taban: ayakta durur, çökmez", "Çıkarılabilir fermuarlı şeffaf mini kese"],
+        specs=[("Ölçü", "26 × 20 × 10 cm (en × boy × derinlik)"), ("Dış yüz", "Su geçirmez kaplamalı polyester, ton sür ton biye"),
+               ("İç", "Silinebilir su geçirmez astar, açık krem"), ("Donanım", "Açık altın fermuar başlıkları"), ("Renk", "Pudra")],
+        material="Su geçirmez kaplamalı polyester",
+        gallery=None, pattern="[0-9]*_makyaj_*.png",
+        alts={k: f"Seyahat Makyaj Çantası, {v}" for k, v in {
+            "on": "önden görünüm", "ic": "kitap gibi açık; fırçalar lastiklerde", "banyo": "banyo tezgâhında",
+            "arka": "arkadan görünüm", "yan": "yandan görünüm", "ust": "üstten görünüm", "fermuar": "çift başlı fermuar yakından",
+            "su": "su damlaları kumaştan akıyor", "valiz": "valizin içinde", "kese": "çıkarılabilir şeffaf kese",
+            "otel": "otel banyosunda elde", "canta": "günlük çantanın içinde", "bos": "içi boş", "dolu": "içi dolu"}.items()},
+        compare=("14_makyaj_dolu", "13_makyaj_bos"),
+        inside="Kaydırıp bak. Fırçalar ayakta, ruj ve pamuklar kapaktaki file ceplerde.",
     ),
     dict(
         id="luna-lux", folder="luna-lux", nav="Anne bebek", name="Luna Lux", type="Anne bebek sırt çantası",

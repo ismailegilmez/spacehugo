@@ -106,7 +106,7 @@ def ext(url, label, cls="", arrow=True):
 
 
 # ---------- shared parts ----------
-SEARCH = ("Spacehugo web sitesi: dört çanta (termal yemek çantası, ev için ilaç çantası, anne bebek çantası ve "
+SEARCH = ("Spacehugo web sitesi: beş çanta (termal yemek çantası, ev için ilaç çantası, seyahat makyaj çantası, anne bebek çantası ve "
           "The Hugo Carrier köpek taşıma çantası), her biri için fotoğraflar, özellikler ve ölçüler. "
           "Fildişi zemin, zümrüt yeşili ve ince altın çizgilerle sakin bir marka sayfası.")
 
@@ -400,7 +400,7 @@ def product(bag):
     feats = "".join(f"<li>{e(f)}</li>" for f in bag["features"])
     specs = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in bag["specs"])
     ld = {"@context": "https://schema.org", "@type": "Product", "name": bag["name"], "brand": {"@type": "Brand", "name": "Spacehugo"},
-          "description": bag["meta"], "image": f"{BASE}/{shots[0][0]}.jpg", "material": "Mikrofiber vegan deri"}
+          "description": bag["meta"], "image": f"{BASE}/{shots[0][0]}.jpg", "material": bag.get("material", "Mikrofiber vegan deri")}
     b = head(f"{bag['name']} · Spacehugo", bag["meta"], page)
     b += header(page)
     b += f"""<div class="pdp">
@@ -427,13 +427,13 @@ def product(bag):
 def home():
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Spacehugo", "url": BASE,
           "logo": f"{BASE}/img/spacehugo-wordmark-charcoal.svg", "sameAs": [CFG["instagram"], CFG["facebook"]]}
-    b = head("Spacehugo · Yemek, ilaç, anne bebek ve köpek taşıma çantaları",
-             "Spacehugo'nun dört çantası: termal yemek çantası Orbit Lux, ev için ilaç çantası, anne bebek çantası Luna Lux "
+    b = head("Spacehugo · Yemek, ilaç, makyaj, anne bebek ve köpek taşıma çantaları",
+             "Spacehugo'nun beş çantası: termal yemek çantası Orbit Lux, ev için ilaç çantası, seyahat makyaj çantası, anne bebek çantası Luna Lux "
              "ve köpek taşıma çantası The Hugo Carrier. Yakında.", "index.html")
     b += header()
     b += f"""<section class="shelf" aria-labelledby="ana-h"><div class="wrap">
-<h1 id="ana-h">Dört çanta, aynı özen.</h1>
-<p class="line">Sofran, evin, bebeğin ve dostun için.</p>
+<h1 id="ana-h">Beş çanta, aynı özen.</h1>
+<p class="line">Sofran, evin, yolun, bebeğin ve dostun için.</p>
 {cards(lazy=False)}
 </div></section>
 <section class="close">
@@ -454,7 +454,7 @@ def text_page(name, title, desc, inner):
 
 def pages():
     story = photo("17_zumrut_yesili_makro_ust_donanim", tint=False)
-    text_page("hikayemiz.html", "Hikâyemiz", "Spacehugo yemek, ilaç, anne bebek ve köpek taşıma çantaları yapar.", f"""
+    text_page("hikayemiz.html", "Hikâyemiz", "Spacehugo yemek, ilaç, makyaj, anne bebek ve köpek taşıma çantaları yapar.", f"""
 <h1>Sevdiklerin için, düşünülmüş çantalar.</h1>
 <p class="lead">Spacehugo, günün içinde yanında taşıdıklarına özen gösterenler için.</p>
 <figure>{img(story, "The Hugo Carrier'ın üst yüzü: rulo olmuş file ve altın tonlu donanım", "(max-width:760px) 100vw, 760px")}</figure>
