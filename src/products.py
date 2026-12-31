@@ -99,7 +99,7 @@ BAGS = [
             "arka": "arkadan görünüm", "yan": "yandan görünüm", "firca": "alt katın kapağında dik fırça cepleri", "fermuar": "çift başlı fermuar yakından",
             "su": "su damlaları kumaştan akıyor", "valiz": "valizin içinde", "kese": "çıkarılabilir şeffaf kese",
             "otel": "otel banyosunda elde", "canta": "günlük çantanın içinde", "bos": "içi boş", "dolu": "içi dolu"}.items()},
-        compare=("14_makyaj_dolu", "13_makyaj_bos"),
+        compare=None,
         inside="Kaydırıp bak. Büyük fırçalar üst kapakta yatay, küçükler alt katta dik; makyaj iki katta düzenli.",
     ),
     dict(
