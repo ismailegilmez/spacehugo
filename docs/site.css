@@ -103,13 +103,6 @@ svg.out{flex:none;margin-left:8px}
 @media(max-width:900px){.secret-in{grid-template-columns:1fr}}
 
 /* gifts */
-.gifts{padding:clamp(64px,9vw,140px) 0}
-.gift-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:clamp(24px,4vw,64px);margin-top:clamp(32px,5vw,64px);align-items:start}
-.g-main{grid-row:span 2}
-.gift-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
-.gift-list li{padding:22px 0 24px;border-bottom:1px solid var(--rule)}
-.gift-list p{color:var(--muted);margin-top:8px}
-@media(max-width:900px){.gift-grid{grid-template-columns:1fr}.g-main{grid-row:auto}}
 
 /* details */
 .details{padding:0 0 clamp(64px,9vw,120px)}

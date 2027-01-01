@@ -146,7 +146,7 @@ CARRIER_PAGE = "urun-hugo-carrier.html"
 BAG_LINKS = [(f"urun-{b['id']}.html", b["nav"]) for b in BAGS] + [(CARRIER_PAGE, "Köpek taşıma")]
 NAV = BAG_LINKS + [("hikayemiz.html", "Hikâyemiz")]
 CARRIER_NAV = [("index.html", "Tüm çantalar"), (f"{CARRIER_PAGE}#canta", "Çanta"), (f"{CARRIER_PAGE}#renkler", "Renkler"),
-               (f"{CARRIER_PAGE}#hediyeler", "Hediyeler"), ("hikayemiz.html", "Hikâyemiz")]
+               ("hikayemiz.html", "Hikâyemiz")]
 
 
 def header(cur="", links=NAV, more=()):
@@ -202,8 +202,8 @@ def colour_picker():
 {"".join(inputs)}
 <div class="stage">{"".join(figs)}</div>
 <div class="pick">
-<h2 id="renk-h">Dokuz renk</h2>
-<p>Dış yüz mikrofiber vegan deri ya da süet görünümlü mikrofiber. Gerçek deri hiçbir zaman kullanılmaz. İçi her renkte kapitone, aksesuarı altın tonlu.</p>
+<h2 id="renk-h">İki renk</h2>
+<p>Dış yüz mikrofiber vegan deri. Gerçek deri hiçbir zaman kullanılmaz. İçi her renkte kapitone, aksesuarı altın tonlu.</p>
 <div class="chips" role="group" aria-label="Renk seç">{"".join(labels)}</div>
 </div>
 </section>
@@ -226,29 +226,24 @@ def carrier():
     builds = "".join(f'<figure class="b{i}">{img(photo(s), t, "(max-width:900px) 100vw, 40vw")}<figcaption><h3>{e(t)}</h3><p>{e(d)}</p></figcaption></figure>'
                      for i, (s, t, d) in enumerate(BUILD))
     details = "".join(f'<figure>{img(photo(s), t, "(max-width:700px) 50vw, 25vw")}<figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>' for s, t, d in DETAILS)
-    gifts_img = photo("gifts_set", "gifts") or photo("14_zumrut_yesili_cikarilabilir_yatak_tekil")
-    collar_img = photo("gifts_collar", "gifts")
-    bed_img = photo("14_zumrut_yesili_cikarilabilir_yatak_tekil")
     pocket = photo("15_zumrut_yesili_makro_ic_mekan_karabina", tint=False)
     life = photo("20_zumrut_yesili_yasam_tarzi_kafe_otel", tint=False)
     car = photo("31_araba_emniyet_kemeri", tint=False)
-    card = photo("29_orijinallik_karti")
     lifes = "".join(f'<figure>{img(photo(st, tint=False), a, "(max-width:700px) 100vw, 33vw")}</figure>' for st, a in LIFESTYLE)
     faq = [
         ("Ne zaman satışa çıkacak?", "Yakında. Çıkış tarihini ve nereden alınacağını ilk Instagram'da duyuracağız."),
         ("Hangi büyüklükte köpek için?", "Küçük ırklar için. Azami köpek ağırlığını ilk üretimdeki yük testinden sonra burada yazacağız."),
-        ("Gerçek deri var mı?", "Hayır. Dış yüz mikrofiber vegan deri ya da süet görünümlü mikrofiber; Spacehugo gerçek deri kullanmaz."),
-        ("Hediyeler her çantada var mı?", "Evet. Her çantayla kapitone yatak, iki renkli tasma (dışı çantanın, içi astarın renginde), AirTag tutucu ve pasaport ile aşı karnesi kılıfı gelir. Tasmanın boyunu siparişte seçersin."),
-        ("Çantanın orijinal olduğunu nasıl anlarım?", "Her çanta numaralıdır. İç astardaki metal plakadaki numara, çantayla gelen orijinallik kartındaki numarayla aynıdır."),
+        ("Gerçek deri var mı?", "Hayır. Dış yüz mikrofiber vegan deri; Spacehugo gerçek deri kullanmaz."),
+        ("Çantanın orijinal olduğunu nasıl anlarım?", "Her çanta numaralıdır. İç astardaki metal plakada çantanın numarası yazar."),
         ("Arabada nasıl taşınır?", "Arka yüzdeki iki deri ilmekten arabanın emniyet kemerini geçir ve tak; çanta koltukta sabit durur."),
-        ("AirTag çantayla geliyor mu?", "Hayır. Çantanın içinde onun için gizli bir göz, hediye olarak da tasmaya takılan bir tutucu var; AirTag'i sen koyarsın."),
-        ("Nasıl temizlenir?", "Dış yüzü nemli, yumuşak bir bezle sil. Süet görünümlü renklerde yumuşak bir süet fırçası kullan. Yatak çantadan çıkar."),
+        ("AirTag çantayla geliyor mu?", "Hayır. Çantanın içinde onun için gizli bir göz var; AirTag'i sen koyarsın."),
+        ("Nasıl temizlenir?", "Dış yüzü nemli, yumuşak bir bezle sil."),
     ]
     faq_html = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
-    specs = [("Dış ölçü", CARRIER["size"]), ("İç ölçü", "yaklaşık 48 × 28 × 33 cm"), ("Dış yüz", "Mikrofiber vegan deri ya da süet görünümlü mikrofiber"),
-             ("İç", "Kapitone astar, fermuarlı iç cep, gizli AirTag gözü, numaralı metal plaka"),
+    specs = [("Dış ölçü", CARRIER["size"]), ("İç ölçü", "yaklaşık 48 × 28 × 33 cm"), ("Dış yüz", "Mikrofiber vegan deri"), ("Renk", "Zümrüt, siyah çakıl"),
+             ("İç", "Kapitone astar, dikili yastıklı taban, fermuarlı iç cep, gizli AirTag gözü, numaralı metal plaka"),
              ("Açılış", "Sol yanda aşağı inen kapı, üstte rulo olan file")
-             , ("Dış", "Arkada iki fermuarlı cep, valiz bandı, emniyet kemeri ilmekleri; tabanda beş metal ayak"), ("Pakette", "Çanta, kapitone yatak, tasma, AirTag tutucu, pasaport ve aşı karnesi kılıfı, orijinallik kartı, toz torbası")]
+             , ("Dış", "Arkada iki fermuarlı cep, valiz bandı, emniyet kemeri ilmekleri; tabanda beş metal ayak"), ("Pakette", "Çanta, toz torbası")]
     spec_html = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in specs)
     ld = {"@context": "https://schema.org", "@type": "Product", "name": CARRIER["name"], "brand": {"@type": "Brand", "name": "Spacehugo"},
           "description": CARRIER["meta"], "image": f"{BASE}/{hero}.jpg", "color": ", ".join(c[1] for c in COLORS),
@@ -260,11 +255,11 @@ def carrier():
 <div class="hero-copy">
 <h1>The Hugo Carrier</h1>
 <p class="line">Dostun için sakin, sağlam ve kusursuz bir oda.</p>
-<p>Altı yüzü sert, kenarları kesintisiz. Üstten açılan file, aşağı inen tek kapı, içinde gizli bir AirTag gözü. Yanında dört hediyeyle.</p>
+<p>Altı yüzü sert, kenarları kesintisiz. Üstten açılan file, aşağı inen tek kapı, içinde gizli bir AirTag gözü.</p>
 <p class="price"><span>Yakında</span></p>
-<div class="ctas">{ext(CFG['instagram'], "Çıkışı takip et", "btn")}<a class="link" href="#renkler">Dokuz rengi gör</a></div>
+<div class="ctas">{ext(CFG['instagram'], "Çıkışı takip et", "btn")}<a class="link" href="#renkler">İki rengi gör</a></div>
 </div>
-<figure class="hero-img">{img(hero, f"{CARRIER['name']}, zümrüt yeşili; sol yandaki kapı aşağı inmiş, içinde kapitone yatak", "(max-width:900px) 100vw, 58vw", lazy=False)}</figure>
+<figure class="hero-img">{img(hero, f"{CARRIER['name']}, zümrüt yeşili; sol yandaki kapı aşağı inmiş, içi kapitone, tabanı yastıklı", "(max-width:900px) 100vw, 58vw", lazy=False)}</figure>
 </section>
 
 <section class="say"><p>Ölçüsü, malzemesi ve her fermuarının yeri tek tek düşünüldü.</p></section>
@@ -283,25 +278,9 @@ def carrier():
 <figure>{img(pocket, "Çantanın içi: kapitone astar, fermuarlı gizli cep ve numaralı altın plaka", "(max-width:900px) 100vw, 50vw")}</figure>
 <div>
 <h2 id="gizli-h">İçinde gizli bir göz.</h2>
-<p>Arka astarın alt köşesinde, yatağın arkasında kalan fermuarlı küçük bir göz. İçine bir AirTag koy; çanta bir yerde kalırsa nerede olduğunu telefonundan görürsün.</p>
+<p>Arka astarın alt köşesinde fermuarlı küçük bir göz. İçine bir AirTag koy; çanta bir yerde kalırsa nerede olduğunu telefonundan görürsün.</p>
 <p>Göz dışarıdan görünmez. Çantayı alan, içinde bir şey olduğunu bilmez.</p>
 <p class="fine">AirTag çantayla birlikte verilmez.</p>
-</div>
-</div>
-</section>
-
-<section class="gifts" id="hediyeler" aria-labelledby="hediye-h">
-<div class="wrap">
-<h2 id="hediye-h">Çantayla dört hediye.</h2>
-<div class="gift-grid">
-<figure class="g-main">{img(gifts_img, "Hediye seti: kapitone yatak, zümrüt yeşili tasma, AirTag tutucu ve pasaport kılıfı", "(max-width:900px) 100vw, 55vw")}</figure>
-<ul class="gift-list">
-<li><h3>Kapitone yatak</h3><p>Çantanın içinde, dostunun ölçüsünde. Çıkarılır; evde de onun yeri olur. 46 × 26 × 5 cm.</p></li>
-<li><h3>İki renkli tasma</h3><p>Dışı çantanın renginde, boynuna gelen içi astarın renginde; altın tokalı. Boyunu siparişte seçersin.</p></li>
-<li><h3>AirTag tutucu</h3><p>Aynı deriden; tasmaya takılır, AirTag'i yuvasında saklar. Dışarıda da dostunun yerini bilirsin.</p></li>
-<li><h3>Pasaport ve aşı karnesi kılıfı</h3><p>Aynı deriden, iki cepli. Yolculukta onun aşı karnesi, senin pasaportun bir arada.</p></li>
-</ul>
-{f'<figure class="g-side">{img(collar_img, "Zümrüt yeşili tasma ve ona takılı AirTag tutucu", "(max-width:900px) 100vw, 30vw")}</figure>' if collar_img else f'<figure class="g-side">{img(bed_img, "Çantadan çıkarılmış kapitone yatak", "(max-width:900px) 100vw, 30vw")}</figure>'}
 </div>
 </div>
 </section>
@@ -323,10 +302,9 @@ def carrier():
 </section>
 
 <section class="numbered" aria-labelledby="no-h">
-<div class="wrap road-in flip">
-<figure>{img(card, "Orijinallik kartı ve numaralı metal plaka: spacehugo, No. 0001", "(max-width:900px) 100vw, 50vw")}</figure>
+<div class="wrap">
 <div><h2 id="no-h">Her çanta numaralı.</h2>
-<p>İç astarda, altın tonlu küçük bir metal plaka. Üzerinde çantanın numarası yazılı; aynı numara çantayla gelen orijinallik kartında.</p></div>
+<p>İç astarda, altın tonlu küçük bir metal plaka. Üzerinde çantanın numarası yazılı.</p></div>
 </div>
 </section>
 
