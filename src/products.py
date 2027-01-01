@@ -51,10 +51,10 @@ def pack(name):
 BAGS = [
     dict(
         id="orbit-lux", folder="orbit-lux", nav="Yemek", name="Orbit Lux", type="Termal yemek çantası",
-        meta="Orbit Lux: krem mat vegan deri termal yemek çantası. Gümüş yansıtıcı termal astar, kapaklı ön cep, çıkarılabilir omuz askısı. 29 × 21 × 14 cm.",
+        meta="Orbit Lux: krem mat vegan deri termal yemek çantası. Gümüş yansıtıcı termal astar, önde fermuarlı ve büyüyebilen cep, çıkarılabilir omuz askısı. 29 × 21 × 14 cm.",
         lead="Krem rengi mat vegan deri, açık altın ayrıntılar, içinde termal astar. Öğününü yanında şıkça taşı.",
         features=["Gümüş yansıtıcı termal astar", "Yan yüzlere kadar inen çift başlı fermuar; kapak arkaya açılır",
-                  "Önde kapaklı cep", "İki rulo sap ve çıkarılabilir omuz askısı"],
+                  "Önde fermuarlı, körüklü cep: doldukça büyür", "İki rulo sap ve çıkarılabilir omuz askısı"],
         specs=[("Ölçü", "29 × 21 × 14 cm (en × boy × derinlik)"), ("Dış yüz", LUX_FACE), ("İç", "Gümüş yansıtıcı termal astar"),
                ("Donanım", METAL), ("Renk", "Krem")],
         gallery=pack("Orbit Lux") + [
@@ -98,8 +98,8 @@ BAGS = [
             "on": "önden görünüm", "ic": "iki katı da açık; fırçalar ceplerinde", "banyo": "banyo tezgâhında",
             "arka": "arkadan görünüm", "yan": "yandan görünüm", "firca": "alt katın kapağında dik fırça cepleri", "fermuar": "çift başlı fermuar yakından",
             "su": "su damlaları kumaştan akıyor", "valiz": "valizin içinde", "kese": "çıkarılabilir şeffaf kese",
-            "otel": "otel banyosunda elde", "canta": "günlük çantanın içinde", "bos": "içi boş", "dolu": "içi dolu"}.items()},
-        compare=None,
+            "otel": "otel banyosunda elde", "canta": "günlük çantanın içinde", "bos": "içi boş", "dolu": "içi dolu", "acik": "iki fermuarı da açık"}.items()},
+        compare=("14_makyaj_dolu", "13_makyaj_bos"),
         inside="Kaydırıp bak. Büyük fırçalar üst kapakta yatay, küçükler alt katta dik; makyaj iki katta düzenli.",
     ),
     dict(
